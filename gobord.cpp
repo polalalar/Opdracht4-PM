@@ -11,22 +11,21 @@ vakje::vakje ( ) {
     }
 }
 
-gobord::gobord ( ) {
-    speeltTegenRobot = false;
-    // breedte = 3;
-    // hoogte = 2;
-    // vakje* vorigeRijIngang = nullptr;
-    // for (int i = 0; i < hoogte; i++) {
-    //     vakje* rijPtr = gobordMaakRij (breedte);
-    //     if (i == 0) {
-    //         ingang = rijPtr;
-    //     } // if
-    //     else {
-    //         verbindRijen(vorigeRijIngang,rijPtr);
-    //     } // else
-    //     vorigeRijIngang = rijPtr;
-    // } // for
-}//gobord::gobord
+// gobord::gobord ( ) {
+//     // breedte = 3;
+//     // hoogte = 2;
+//     // vakje* vorigeRijIngang = nullptr;
+//     // for (int i = 0; i < hoogte; i++) {
+//     //     vakje* rijPtr = gobordMaakRij (breedte);
+//     //     if (i == 0) {
+//     //         ingang = rijPtr;
+//     //     } // if
+//     //     else {
+//     //         verbindRijen(vorigeRijIngang,rijPtr);
+//     //     } // else
+//     //     vorigeRijIngang = rijPtr;
+//     // } // for
+// }//gobord::gobord
 
 vakje* gobord::gobordMaakRij (int breedte) {
     vakje* rijIngang = nullptr;
@@ -46,7 +45,7 @@ vakje* gobord::gobordMaakRij (int breedte) {
     return rijIngang;
 } // gobord::gobordMaakRij
 
-
+// Note: te lang
 // verbind de rijen met elkaar
 void gobord::verbindRijen (vakje* ingangBoven,vakje* ingangOnder) {
     // verbind de boven en onderkant
@@ -73,7 +72,7 @@ void gobord::verbindRijen (vakje* ingangBoven,vakje* ingangOnder) {
     vakje* RechtsBovenHulp = ingangBoven->buren[2];
     vakje* RechtsOnderHulp = ingangOnder->buren[2];
 
-    for (int i = 0; i < breedte - 1; i++) {
+    for (int i = 0; i < breedte - 1; i++) { // Note: moet met while loop van vis volgens hoorcollege 3/12
         verbindVier(LinksBovenHulp, LinksOnderHulp, RechtsBovenHulp, RechtsOnderHulp);
         // verschuif naar rechts.
         LinksBovenHulp = LinksBovenHulp->buren[2];
@@ -84,6 +83,7 @@ void gobord::verbindRijen (vakje* ingangBoven,vakje* ingangOnder) {
     } // for
 } // gobord::verbindRijen
 
+// Note: is makkelijker om de 2 vakjes boven elkaar volledig te verbinden ipv een vierkant, zorgt voor vervelende loops
 void gobord::verbindVier (vakje* LinksBoven, vakje* LinksOnder, vakje* RechtsBoven, vakje* RechtsOnder) {
     // LinksBoven <-> RechtsOnder
     LinksBoven->buren[3] = RechtsOnder;
@@ -93,6 +93,7 @@ void gobord::verbindVier (vakje* LinksBoven, vakje* LinksOnder, vakje* RechtsBov
     LinksOnder->buren[1] = RechtsBoven;
 } // gobord::verbindVier
 
+// Maak een nieuw bord met de gegeven hoogte en breedte.
 void gobord::maakGobord (int nieuweHoogte, int nieuweBreedte) {
     hoogte = max(1, nieuweHoogte);
     breedte = max(1, nieuweBreedte);
@@ -124,6 +125,7 @@ void gobord::verwijderGobord ( ) {
     } // while
 } //gobord::verwijderGobord
 
+// Verwijder een rij van het bord.
 void gobord::verwijderRij (vakje* rij) {
     vakje* vorigVakje = nullptr;
     vakje* nuVakje = rij;
@@ -134,73 +136,87 @@ void gobord::verwijderRij (vakje* rij) {
     } // for
 } // gobord::verwijderRij
 
+// Print het bord.
 void gobord::print ( ) {
-    vakje* nuRij = ingang;
-    vakje* volgendeRij = ingang->buren[4];
-    int index = 0;
+    vakje* huidigeRij = ingang;
+    int index = 0; // index voor rijen
+
+    // print nummering van de kolommen
     cout << "  ";
     for (int i = 0; i<breedte; i++) {
         cout << i << " ";
     } // for
     cout << endl;
-    cout << index << " ";
-    printRij(nuRij);
-    while (volgendeRij != nullptr) {
-        index++;
-        nuRij = volgendeRij;
-        volgendeRij = volgendeRij->buren[4];
+    while (huidigeRij != nullptr) {
         cout << index << " ";
-        printRij(nuRij);
+        printRij(huidigeRij);
+        huidigeRij = huidigeRij->buren[4];
+        cout << "HuidigeRij: " << huidigeRij << endl;
+        index++;
     } // while
 } //gobord::print
 
+// Print een rij van het bord.
 void gobord::printRij (vakje* rij) {
-    vakje* vorigVakje = nullptr;
-    vakje* nuVakje = rij;
+    vakje* huidigVakje = rij;
 
-    for (int i = 0; i < breedte; i++) {
-        vorigVakje = nuVakje;
-        nuVakje = nuVakje->buren[2];
-        if (vorigVakje->kleur == 'w') {
+    while (huidigVakje != nullptr) {
+        // Print het vakje met het juiste karakter.
+        if (huidigVakje->kleur == 'w') {
             cout << "O ";
         } // if
-        if (vorigVakje->kleur == 'z') {
+        if (huidigVakje->kleur == 'z') {
             cout << "X ";
         } // if
-        if (vorigVakje->kleur == 'l') {
+        if (huidigVakje->kleur == 'l') {
             cout << ". ";
         } // if
-    } // for
+
+        huidigVakje = huidigVakje->buren[2]; // Volgend vakje
+    } // while
     cout << endl;
 } // gobord::printRij
 
+// krijg de pointer naar een vakje op de plek (m,n) van het bord.
 vakje* gobord::krijgVakje (int m, int n) {
+    // check of er naar een niet bestaand vakje wordt gevraagd
     if (m < 0 || m >= hoogte) {
         return nullptr;
     } // if
-
     if (n < 0 || n >= breedte) {
         return nullptr;
     } // if
+
     // het vakje dat we zoeken zit in het speel veld.
-    vakje* vak = ingang;
-    // beweeg naar beneden
+    vakje* vak = ingang; // hulppointer om naar de juiste plek te lopen
     for (int i = 0; i < m; i++) {
-        vak = vak->buren[4];
+        vak = vak->buren[4]; // naar beneden
     } // for
-    // beweeg naar rechts
     for (int i = 0; i < n; i++) {
-        vak = vak->buren[2];
+        vak = vak->buren[2]; // naar rechts
     } // for
     return vak;
 } // gobord::krijgVakje
 
-void gobord::speelZet(int hoogte, int breedte, char kleur) {
+// Check of een vakje op de plek (m,n) van het bord bezet is.
+bool gobord::isBezet(int hoogte, int breedte) {
     vakje* vakje = krijgVakje(hoogte, breedte);
     if (vakje->kleur == 'l') {
+        return false;
+    } // if
+    return true;
+} // gobord::isBezet
+
+// Speel een zet op het bord.
+void gobord::speelZet(int hoogte, int breedte, char kleur) {
+    vakje* vakje = krijgVakje(hoogte, breedte);
+    if (!isBezet(hoogte, breedte)) {
         vakje->kleur = kleur;
     } // if
-    else {
-        cout << "Dit vakje is al bezet!" << endl;
-    } // else
 }// gobord::speelZet
+
+// Zet de doelOpEenRij variabele met een geldige waarde
+void gobord::zetDoelOpEenRij(int doel) {
+    // maximaal de hoogte/breedte van het bord, minimaal 1
+    doelOpEenRij = min(max(1, doel), min(hoogte, breedte));
+} // gobord::zetDoelOpEenRij

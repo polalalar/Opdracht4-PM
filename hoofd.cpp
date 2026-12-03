@@ -93,7 +93,7 @@ void speelZet (gobord nuGobord) {
     nuGobord.speelZet(hoogte, breedte, 'w');
 } // speelZet
 
-void initialiseerSpel (gobord nuGobord) {
+void initialiseerSpel (gobord &nuGobord) {
     // Grootte bord
     cout << "Hoe hoog is het bord?" << endl << ">";
     int nieuweHoogte = readNummer();
@@ -104,7 +104,7 @@ void initialiseerSpel (gobord nuGobord) {
     // n op een rij
     cout << "Tot hoeveel op een rij wordt gespeeld?" << endl << "> ";
     int doelOpEenRij = readNummer();
-    nuGobord.doelOpEenRij = doelOpEenRij;
+    nuGobord.zetDoelOpEenRij(doelOpEenRij);
     
     // Spelers (computer/mens)
     cout << "Is speler 1 een (M)ens of (C)omputer" << endl << "> ";
@@ -115,8 +115,11 @@ void initialiseerSpel (gobord nuGobord) {
     nuGobord.speler2 = speler2;
 } // initialiseerSpel
 
-// Main spel loop
-void spelLoop (gobord nuGobord) {
+int main ( ) {
+    gobord nuGobord;
+    infoblokje();
+    initialiseerSpel(nuGobord);
+
     bool stop = false; // flag om het programma te stoppen
     char choice; // input voor menukeuze
     while (true) {
@@ -138,22 +141,13 @@ void spelLoop (gobord nuGobord) {
             cout << "Weet je zeker dat je wilt stoppen? (J/N)" << endl;
             choice = getMenuChoice();
             if (choice == 'j') {
-                break;
+                break; // stop het spel
             } // if
             else {
                 stop = false;
             } // else
         } // if
     } // while
-} // spelLoop
-
-int main ( ) {
-    gobord nuGobord;
-    infoblokje();
-    initialiseerSpel(nuGobord);
-
-    spelLoop(nuGobord);
-
     nuGobord.verwijderGobord();
     return 0;
 }//main

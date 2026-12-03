@@ -3,7 +3,7 @@ class vakje {
     public:
         char kleur;       //     7 0 1
         vakje* buren[8];  //     6   2
-        vakje ( );  //     5 4 3
+        vakje ( );        //     5 4 3
 };//bordvakje
 
 class gobord {
@@ -12,8 +12,7 @@ class gobord {
         // TODO
     public:
         int breedte, hoogte;
-        bool speeltTegenRobot;
-        gobord ( );
+        // gobord ( );
         void maakGobord (int hoogte, int breedte);
         vakje* gobordMaakRij (int breedte);
         void verbindRijen (vakje* ingangBoven, vakje* ingangOnder);
@@ -24,6 +23,8 @@ class gobord {
         void verwijderGobord ( );
         void speelZet (int hoogte, int breedte, char kleur);
         void print ( );
+        bool isBezet (int hoogte, int breedte);
+        void zetDoelOpEenRij (int doel);
 
         int doelOpEenRij;
         char speler1, speler2;
