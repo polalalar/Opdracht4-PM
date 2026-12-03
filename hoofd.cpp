@@ -1,65 +1,52 @@
+// Opdracht 4 - Programmeermethoden - Gomoku
+// Auteurs: Jens van der Linden & Thijmen Rosenbrand
+// Studentnummers: s5205212 & s5225752
+// Compiled met: g++ 13.3.0
+// Versie: 1.0
+// Laatst aangepast: 07-12-2026
+
 // file hoofd.cc
 #include <iostream>
 #include "gobord.h"
 using namespace std;
-// Opdracht 3 - Programmeermethoden - Nonogrammen
-// Authors: Jens van der Linden & Thijmen Rosenbrand
-// Student Numbers: s5205212 & s5225752
-// Compiled with: g++ 13.3.0
-// Version: 1.0
-// Last edited: 09-11-2026
 
 // Print an info block with information about the program and the authors
-void infoblock() {
+void infoblokje() {
     cout << "-----------------------------------------------------------"
         << endl
-        << "Authors          | Jens van der Linden | Thijmen Rosenbrand"
+        << "Auteurs          | Jens van der Linden | Thijmen Rosenbrand"
         << endl 
         << "-----------------------------------------------------------"
         << endl
-        << "Student Numbers  |      s5205212       |     s5225752      "
+        << "Studentnummers   |      s5205212       |     s5225752      "
         << endl
         << "-----------------------------------------------------------"
         << endl
-        << "Year of arrival  |        2026         |       2026        "
+        << "Aankomstjaar     |        2026         |       2026        "
         << endl
         << "-----------------------------------------------------------"
         << endl
-        << "Last edited : 09-11-2026." << endl
-        << "Assignment 3 - Programeermethoden - Nonogrammen." 
+        << "Laatst aangepast : 07-12-2026." << endl
+        << "Opdracht 4 - Programeermethoden - Gomoku." 
         << endl
         << "-----------------------------------------------------------"
         << endl
-        << "This program lets the user (manually or pseudo-randomly) "
-        << "create nonograms."
-        << endl
-        << "It offers an editor to create and solve nonograms."
-        << endl
-        << "In addition there is a menu to configure all nonogram settings,"
-        << endl
-        << "and another menu to save/load a nonogram's hints to/from files."
-        << endl
-        << "-----------------------------------------------------------"
-        << endl
-        << "The hints are shown using 1 to 9 when dealing with numbers below 10,"
-        << endl
-        << "for numbers 10 to 35 a to z are used,"
-        << "and for numbers 35 to 60 A to Z are used."
+        << "lorem ipsum dolor sit amet, consectetur adipiscing elit"
         << endl << endl << endl;
 } // infoblock
 
 // Check if a character is a number (0-9)
-bool isNumber(char inputChar) {
+bool isNummer(char inputChar) {
     return (inputChar >= '0' && inputChar <= '9');
-} // isNumber
+} // isNummer
 
 // Check if a character is a letter (a-z or A-Z)
 bool isLetter(char kar) {
     return (kar >= 'a' && kar <= 'z') || (kar >= 'A' && kar <= 'Z');
 } // isLetter
 
-// Reads a number from the user, with a maximum number
-int readNumber(int max_num = 10000, int min_num = 1) {
+// Lees nummer van de gebruiker, met een maximum
+int readNummer(int max_num = 10000) {
     int num = 0; // number to return
     int max_num_reached = false; // flag to stop after reaching max_num
     int next_num = 0; // next number to check if it exceeds max_num
@@ -71,7 +58,7 @@ int readNumber(int max_num = 10000, int min_num = 1) {
     } // while
     while (kar != '\n') { // Read until newline is found
         // Discard numbers after max is reached
-        if (isNumber(kar) && !max_num_reached) {
+        if (isNummer(kar) && !max_num_reached) {
             next_num = num * 10 + kar - '0';
             if (next_num <= max_num) {
                 num = next_num;
@@ -83,7 +70,7 @@ int readNumber(int max_num = 10000, int min_num = 1) {
         kar = cin.get(); // next iteration
     } // while
     return num;
-} // readNumber
+} // readNummer
 
 char getMenuChoice() {
     char choice = cin.get(); // user input for menu choice
@@ -100,28 +87,38 @@ char getMenuChoice() {
 
 void speelZet (gobord nuGobord) {
     cout << "Geef de hoogte van het vakje" << endl << ">";
-    int hoogte = readNumber(nuGobord.hoogte - 1);
+    int hoogte = readNummer(nuGobord.hoogte - 1);
     cout << "Geeft de breedte van het vakje" << endl << ">";
-    int breedte = readNumber(nuGobord.breedte - 1);
+    int breedte = readNummer(nuGobord.breedte - 1);
     nuGobord.speelZet(hoogte, breedte, 'w');
 } // speelZet
 
-int main ( ) {
-    gobord nuGobord;
-    int nieuweHoogte = 0;
-    int nieuweBreedte = 0;
+void initialiseerSpel (gobord nuGobord) {
+    // Grootte bord
     cout << "Hoe hoog is het bord?" << endl << ">";
-    nieuweHoogte = readNumber();
+    int nieuweHoogte = readNummer();
     cout << "Hoe breed is het bord?" << endl << ">";
-    nieuweBreedte = readNumber();
+    int nieuweBreedte = readNummer();
     nuGobord.maakGobord(nieuweHoogte,nieuweBreedte);
-    cout << "Wil je tegen een computer spelen (J/N)?" << endl << ">";
-    char choice = getMenuChoice();
-    if (choice == 'j') {
-        nuGobord.speeltTegenRobot = true;
-    }
-    bool stop = false; // flag om het programma te stoppen
+    
+    // n op een rij
+    cout << "Tot hoeveel op een rij wordt gespeeld?" << endl << "> ";
+    int doelOpEenRij = readNummer();
+    nuGobord.doelOpEenRij = doelOpEenRij;
+    
+    // Spelers (computer/mens)
+    cout << "Is speler 1 een (M)ens of (C)omputer" << endl << "> ";
+    char speler1 = getMenuChoice();
+    cout << "Is speler 2 een (M)ens of (C)omputer" << endl << "> ";
+    char speler2 = getMenuChoice();
+    nuGobord.speler1 = speler1;
+    nuGobord.speler2 = speler2;
+} // initialiseerSpel
 
+// Main spel loop
+void spelLoop (gobord nuGobord) {
+    bool stop = false; // flag om het programma te stoppen
+    char choice; // input voor menukeuze
     while (true) {
         nuGobord.print( );
         cout << "-------------------< Menu >-------------------" << endl;
@@ -135,9 +132,9 @@ int main ( ) {
             stop = true;
             break;
         default:
-            cout << "Invalid choice of " << choice << endl;
+            cout << "Ongeldige keuze: " << choice << endl;
         } // switch
-        if (stop) { // gebruiker wilt stoppen
+        if (stop) { // gebruiker wil stoppen
             cout << "Weet je zeker dat je wilt stoppen? (J/N)" << endl;
             choice = getMenuChoice();
             if (choice == 'j') {
@@ -148,6 +145,15 @@ int main ( ) {
             } // else
         } // if
     } // while
+} // spelLoop
+
+int main ( ) {
+    gobord nuGobord;
+    infoblokje();
+    initialiseerSpel(nuGobord);
+
+    spelLoop(nuGobord);
+
     nuGobord.verwijderGobord();
     return 0;
 }//main

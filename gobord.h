@@ -24,5 +24,8 @@ class gobord {
         void verwijderGobord ( );
         void speelZet (int hoogte, int breedte, char kleur);
         void print ( );
+
+        int doelOpEenRij;
+        char speler1, speler2;
         // TODO
 };//gobord

@@ -33,7 +33,6 @@ vakje* gobord::gobordMaakRij (int breedte) {
     vakje* vorig_vakje = nullptr;
     for (int i = 0; i < breedte; i++) {
         vakje* nieuw_vakje = new vakje;
-        
         if (i == 0) {
             rijIngang = nieuw_vakje;
             nieuw_vakje->buren[6] = nullptr;
@@ -42,7 +41,6 @@ vakje* gobord::gobordMaakRij (int breedte) {
             nieuw_vakje->buren[6] = vorig_vakje;
             vorig_vakje->buren[2] = nieuw_vakje;
         } // else
-
         vorig_vakje = nieuw_vakje;
     } // for
     return rijIngang;
