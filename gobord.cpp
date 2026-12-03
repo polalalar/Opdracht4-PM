@@ -151,7 +151,6 @@ void gobord::print ( ) {
         cout << index << " ";
         printRij(huidigeRij);
         huidigeRij = huidigeRij->buren[4];
-        cout << "HuidigeRij: " << huidigeRij << endl;
         index++;
     } // while
 } //gobord::print
