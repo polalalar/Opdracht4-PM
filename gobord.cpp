@@ -1,8 +1,10 @@
 // file gobord.cc
 #include <iostream>
+#include <rand>
 #include "gobord.h"
 using namespace std;
 
+srand(42); 
 
 vakje::vakje ( ) {
     kleur = 'l';
@@ -207,15 +209,29 @@ bool gobord::isBezet(int hoogte, int breedte) {
 } // gobord::isBezet
 
 // Speel een zet op het bord.
-void gobord::speelZet(int hoogte, int breedte, char kleur) {
-    vakje* vakje = krijgVakje(hoogte, breedte);
-    if (!isBezet(hoogte, breedte)) {
+void gobord::speelZet(int x, int y, char kleur) {
+    if (!isBezet(x, y)) {
+        vakje* vakje = krijgVakje(x, y);
         vakje->kleur = kleur;
     } // if
 }// gobord::speelZet
+
+void gobord::randomZet(char kleur) {
+    int x, y;
+    do {
+        x = rand() % hoogte;
+        y = rand() % breedte;
+    } while (isBezet(x, y));
+    speelZet(x, y, kleur);
+} // gobord::randomZet
 
 // Zet de doelOpEenRij variabele met een geldige waarde
 void gobord::zetDoelOpEenRij(int doel) {
     // maximaal de hoogte/breedte van het bord, minimaal 1
     doelOpEenRij = min(max(1, doel), min(hoogte, breedte));
 } // gobord::zetDoelOpEenRij
+
+// Check of het spel is afgelopen.
+bool gobord::isAfgelopen() {
+    return false; // TODO
+}

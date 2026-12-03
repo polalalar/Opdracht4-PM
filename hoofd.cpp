@@ -85,14 +85,6 @@ char getMenuChoice() {
     return choice;
 } // getMenuChoice
 
-void speelZet (gobord nuGobord) {
-    cout << "Geef de hoogte van het vakje" << endl << ">";
-    int hoogte = readNummer(nuGobord.hoogte - 1);
-    cout << "Geeft de breedte van het vakje" << endl << ">";
-    int breedte = readNummer(nuGobord.breedte - 1);
-    nuGobord.speelZet(hoogte, breedte, 'w');
-} // speelZet
-
 void initialiseerSpel (gobord &nuGobord) {
     // Grootte bord
     cout << "Hoe hoog is het bord?" << endl << ">";
@@ -115,6 +107,23 @@ void initialiseerSpel (gobord &nuGobord) {
     nuGobord.speler2 = speler2;
 } // initialiseerSpel
 
+void speelZet (gobord &nuGobord, char kleur) {
+    int hoogte, breedte;
+    while (true) {
+        cout << "Welke rij?" << endl << "> ";
+        hoogte = readNummer(nuGobord.hoogte - 1);
+        cout << "Welke kolom?" << endl << "> ";
+        breedte = readNummer(nuGobord.breedte - 1);
+        if (nuGobord.isBezet(hoogte, breedte)) {
+            cout << "Vakje is al bezet!" << endl;
+        } // if
+        else {
+            break; // valide input, stop de loop
+        } // else
+    } // while
+    nuGobord.speelZet(hoogte, breedte, kleur);
+} // speelZet
+
 int main ( ) {
     gobord nuGobord;
     infoblokje();
@@ -129,7 +138,7 @@ int main ( ) {
         choice = getMenuChoice();
         switch (choice) {
         case 'z':
-            speelZet(nuGobord);
+            speelZet(nuGobord, 'w');
             break;
         case 's':
             stop = true;

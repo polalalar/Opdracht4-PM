@@ -21,10 +21,12 @@ class gobord {
         void verwijderRij (vakje* rij);
         void printRij (vakje* rij);
         void verwijderGobord ( );
-        void speelZet (int hoogte, int breedte, char kleur);
+        void speelZet (int x, int y,char kleur);
+        void randomZet (char kleur);
         void print ( );
         bool isBezet (int hoogte, int breedte);
         void zetDoelOpEenRij (int doel);
+        bool isAfgelopen();
 
         int doelOpEenRij;
         char speler1, speler2;
