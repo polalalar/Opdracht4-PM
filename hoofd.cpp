@@ -118,27 +118,23 @@ void speelZet (gobord &nuGobord, char kleur) {
             cout << "Vakje is al bezet!" << endl;
         } // if
         else {
+            nuGobord.speelZet(hoogte, breedte, kleur);
             break; // valide input, stop de loop
         } // else
     } // while
-    nuGobord.speelZet(hoogte, breedte, kleur);
 } // speelZet
 
-int main ( ) {
-    gobord nuGobord;
-    infoblokje();
-    initialiseerSpel(nuGobord);
-
+void gameLoop (gobord &Gobord) {
     bool stop = false; // flag om het programma te stoppen
     char choice; // input voor menukeuze
     while (true) {
-        nuGobord.print( );
+        Gobord.print( );
         cout << "-------------------< Menu >-------------------" << endl;
         cout << "[Z]et, [S]top" << endl;
         choice = getMenuChoice();
         switch (choice) {
         case 'z':
-            speelZet(nuGobord, 'w');
+            speelZet(Gobord, 'w');
             break;
         case 's':
             stop = true;
@@ -150,13 +146,23 @@ int main ( ) {
             cout << "Weet je zeker dat je wilt stoppen? (J/N)" << endl;
             choice = getMenuChoice();
             if (choice == 'j') {
-                break; // stop het spel
+                return; // stop de game loop
             } // if
             else {
-                stop = false;
+                stop = false; // reset de stop flag
             } // else
         } // if
     } // while
+}
+
+int main ( ) {
+    gobord Gobord;
+    infoblokje();
+    initialiseerSpel(Gobord);
+
+    gameLoop(Gobord);
+
+    cout << "Spel afgelopen." << endl;
     nuGobord.verwijderGobord();
     return 0;
 }//main

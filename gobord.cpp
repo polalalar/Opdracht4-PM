@@ -202,6 +202,9 @@ vakje* gobord::krijgVakje (int m, int n) {
 // Check of een vakje op de plek (m,n) van het bord bezet is.
 bool gobord::isBezet(int hoogte, int breedte) {
     vakje* vakje = krijgVakje(hoogte, breedte);
+    if (vakje == nullptr) {
+        return true; // niet bestaand vakje is bezet
+    } // if
     if (vakje->kleur == 'l') {
         return false;
     } // if
@@ -217,11 +220,14 @@ void gobord::speelZet(int x, int y, char kleur) {
 }// gobord::speelZet
 
 void gobord::randomZet(char kleur) {
-    int x, y;
-    do {
+    if (isAfgelopen()) { // Geen random zet mogelijk (spel klaar)
+        return;
+    } // if
+    int x, y = hoogte+1; // waarde buiten het bord voor de while loop
+    while (isBezet(x, y)) {
         x = rand() % hoogte;
         y = rand() % breedte;
-    } while (isBezet(x, y));
+    } // while
     speelZet(x, y, kleur);
 } // gobord::randomZet
 
