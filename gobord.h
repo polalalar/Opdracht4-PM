@@ -12,7 +12,7 @@ class gobord {
         // TODO
     public:
         int breedte, hoogte;
-        // gobord ( );
+        gobord ( );
         void maakGobord (int hoogte, int breedte);
         vakje* gobordMaakRij (int breedte);
         void verbindRijen (vakje* ingangBoven, vakje* ingangOnder);

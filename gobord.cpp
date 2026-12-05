@@ -1,10 +1,9 @@
 // file gobord.cc
 #include <iostream>
-#include <rand>
 #include "gobord.h"
 using namespace std;
 
-srand(42); 
+
 
 vakje::vakje ( ) {
     kleur = 'l';
@@ -13,21 +12,9 @@ vakje::vakje ( ) {
     }
 }
 
-// gobord::gobord ( ) {
-//     // breedte = 3;
-//     // hoogte = 2;
-//     // vakje* vorigeRijIngang = nullptr;
-//     // for (int i = 0; i < hoogte; i++) {
-//     //     vakje* rijPtr = gobordMaakRij (breedte);
-//     //     if (i == 0) {
-//     //         ingang = rijPtr;
-//     //     } // if
-//     //     else {
-//     //         verbindRijen(vorigeRijIngang,rijPtr);
-//     //     } // else
-//     //     vorigeRijIngang = rijPtr;
-//     // } // for
-// }//gobord::gobord
+gobord::gobord ( ) {
+    srand(42);
+}//gobord::gobord
 
 vakje* gobord::gobordMaakRij (int breedte) {
     vakje* rijIngang = nullptr;
