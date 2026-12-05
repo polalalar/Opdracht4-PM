@@ -200,17 +200,20 @@ bool gobord::isBezet(int hoogte, int breedte) {
 
 // Speel een zet op het bord.
 void gobord::speelZet(int x, int y, char kleur) {
-    if (!isBezet(x, y)) {
-        vakje* vakje = krijgVakje(x, y);
-        vakje->kleur = kleur;
+    if (isBezet(x,y)) {
+        return;
+    } // if
+
+    vakje* vakje = krijgVakje(x, y);
+    vakje->kleur = kleur;
+    if (isAfgelopen(vakje)) {
+        cout << "END GAME" << endl; // TODO: dit moet dan het spel stoppen
     } // if
 }// gobord::speelZet
 
 void gobord::randomZet(char kleur) {
-    if (isAfgelopen()) { // Geen random zet mogelijk (spel klaar)
-        return;
-    } // if
-    int x, y = hoogte+1; // waarde buiten het bord voor de while loop
+    int x = hoogte;
+    int y = breedte;
     while (isBezet(x, y)) {
         x = rand() % hoogte;
         y = rand() % breedte;
@@ -225,6 +228,14 @@ void gobord::zetDoelOpEenRij(int doel) {
 } // gobord::zetDoelOpEenRij
 
 // Check of het spel is afgelopen.
-bool gobord::isAfgelopen() {
-    return false; // TODO
+bool gobord::isAfgelopen(vakje* laatsteVakje) {
+    // TODO check of the bord vol zit / er geen nieuwe ruimte is voor meer vakjes
+    // Checkt eerst of het laatste vakje een x op een rij vormt
+    for (int i = 0; i < 4; i++) {
+        cout << i << endl;
+    }
+    if (laatsteVakje == nullptr) {
+        cout << "" << endl;
+    }
+    return false;
 }

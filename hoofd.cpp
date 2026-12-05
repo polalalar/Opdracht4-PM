@@ -86,6 +86,14 @@ char getMenuChoice() {
 } // getMenuChoice
 
 void initialiseerSpel (gobord &Gobord) {
+    bool init_snel = true
+    if (init_snel) {
+        Gobord.maakGobord(10,6)
+        Gobord.zetDoelOpEenRij(5);
+        Gobord.speler1 = 'm';
+        Gobord.speler2 = 'c';
+        return;
+    }
     // Grootte bord
     cout << "Hoe hoog is het bord?" << endl << ">";
     int nieuweHoogte = readNummer();

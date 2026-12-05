@@ -26,7 +26,7 @@ class gobord {
         void print ();
         bool isBezet (int hoogte, int breedte);
         void zetDoelOpEenRij (int doel);
-        bool isAfgelopen();
+        bool isAfgelopen(vakje* laatsteVakje);
 
         int doelOpEenRij;
         char speler1, speler2;
