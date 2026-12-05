@@ -6,7 +6,7 @@ using namespace std;
 
 
 vakje::vakje ( ) {
-    kleur = 'l';
+    kleur = '.';
     for (int i = 0; i < 8; i++) {
         buren[i] = nullptr;
     }
@@ -150,16 +150,7 @@ void gobord::printRij (vakje* rij) {
 
     while (huidigVakje != nullptr) {
         // Print het vakje met het juiste karakter.
-        if (huidigVakje->kleur == 'w') {
-            cout << "O ";
-        } // if
-        if (huidigVakje->kleur == 'z') {
-            cout << "X ";
-        } // if
-        if (huidigVakje->kleur == 'l') {
-            cout << ". ";
-        } // if
-
+        cout << huidigVakje->kleur << " ";
         huidigVakje = huidigVakje->buren[2]; // Volgend vakje
     } // while
     cout << endl;
@@ -192,7 +183,7 @@ bool gobord::isBezet(int hoogte, int breedte) {
     if (vakje == nullptr) {
         return true; // niet bestaand vakje is bezet
     } // if
-    if (vakje->kleur == 'l') {
+    if (vakje->kleur == '.') {
         return false;
     } // if
     return true;
@@ -200,6 +191,7 @@ bool gobord::isBezet(int hoogte, int breedte) {
 
 // Speel een zet op het bord.
 void gobord::speelZet(int x, int y, char kleur) {
+    cout << "SPEEL ZET OP " << x << y << kleur << endl;
     if (isBezet(x,y)) {
         return;
     } // if

@@ -31,5 +31,6 @@ class gobord {
 
         int doelOpEenRij;
         char speler1, speler2;
+        char speler1Kleur, speler2Kleur;
         // TODO
 };//gobord
