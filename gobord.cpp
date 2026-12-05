@@ -227,15 +227,27 @@ void gobord::zetDoelOpEenRij(int doel) {
     doelOpEenRij = min(max(1, doel), min(hoogte, breedte));
 } // gobord::zetDoelOpEenRij
 
+// Wordt gebruikt om te kijken hoeveel van dezelfde kleuren op een lijn zitten
+int gobord::loopDirectie(vakje* startVakje, int directie, char kleur) {
+    int lengte = 0;
+    vakje* hulp = startVakje->buren[directie];
+    while (hulp != nullptr && hulp->kleur == kleur) {
+        lengte++;
+        hulp = hulp->buren[directie];
+    } // while
+    return lengte;
+} // gobord::loopDirectie
+
 // Check of het spel is afgelopen.
-bool gobord::isAfgelopen(vakje* laatsteVakje) {
+bool gobord::isAfgelopen(vakje* startVakje) {
     // TODO check of the bord vol zit / er geen nieuwe ruimte is voor meer vakjes
     // Checkt eerst of het laatste vakje een x op een rij vormt
     for (int i = 0; i < 4; i++) {
-        cout << i << endl;
-    }
-    if (laatsteVakje == nullptr) {
-        cout << "" << endl;
+        int lengte = loopDirectie(startVakje,0 + i,startVakje->kleur) + loopDirectie(startVakje,4 + i,startVakje->kleur) + 1;
+        cout << lengte << " op een rij!!!!" << endl;
+        if (lengte >= doelOpEenRij) {
+            return true;
+        } // if
     }
     return false;
 }
