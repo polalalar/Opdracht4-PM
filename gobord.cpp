@@ -243,6 +243,8 @@ bool gobord::isAfgelopen(vakje* startVakje) {
     // TODO check of the bord vol zit / er geen nieuwe ruimte is voor meer vakjes
     // Checkt eerst of het laatste vakje een x op een rij vormt
     for (int i = 0; i < 4; i++) {
+        // Propeert boven (0) en beneden (4) en verschuift dan door zodat het links boven en rechts onder vergelijkt.
+        // + 1 omdat je startVakje ook voor 1 mee telt.
         int lengte = loopDirectie(startVakje,0 + i,startVakje->kleur) + loopDirectie(startVakje,4 + i,startVakje->kleur) + 1;
         cout << lengte << " op een rij!!!!" << endl;
         if (lengte >= doelOpEenRij) {
