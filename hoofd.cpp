@@ -85,40 +85,40 @@ char getMenuChoice() {
     return choice;
 } // getMenuChoice
 
-void initialiseerSpel (gobord &nuGobord) {
+void initialiseerSpel (gobord &Gobord) {
     // Grootte bord
     cout << "Hoe hoog is het bord?" << endl << ">";
     int nieuweHoogte = readNummer();
     cout << "Hoe breed is het bord?" << endl << ">";
     int nieuweBreedte = readNummer();
-    nuGobord.maakGobord(nieuweHoogte,nieuweBreedte);
+    Gobord.maakGobord(nieuweHoogte,nieuweBreedte);
     
     // n op een rij
     cout << "Tot hoeveel op een rij wordt gespeeld?" << endl << "> ";
     int doelOpEenRij = readNummer();
-    nuGobord.zetDoelOpEenRij(doelOpEenRij);
+    Gobord.zetDoelOpEenRij(doelOpEenRij);
     
     // Spelers (computer/mens)
     cout << "Is speler 1 een (M)ens of (C)omputer" << endl << "> ";
     char speler1 = getMenuChoice();
     cout << "Is speler 2 een (M)ens of (C)omputer" << endl << "> ";
     char speler2 = getMenuChoice();
-    nuGobord.speler1 = speler1;
-    nuGobord.speler2 = speler2;
+    Gobord.speler1 = speler1;
+    Gobord.speler2 = speler2;
 } // initialiseerSpel
 
-void speelZet (gobord &nuGobord, char kleur) {
+void speelZet (gobord &Gobord, char kleur) {
     int hoogte, breedte;
     while (true) {
         cout << "Welke rij?" << endl << "> ";
-        hoogte = readNummer(nuGobord.hoogte - 1);
+        hoogte = readNummer(Gobord.hoogte - 1);
         cout << "Welke kolom?" << endl << "> ";
-        breedte = readNummer(nuGobord.breedte - 1);
-        if (nuGobord.isBezet(hoogte, breedte)) {
+        breedte = readNummer(Gobord.breedte - 1);
+        if (Gobord.isBezet(hoogte, breedte)) {
             cout << "Vakje is al bezet!" << endl;
         } // if
         else {
-            nuGobord.speelZet(hoogte, breedte, kleur);
+            Gobord.speelZet(hoogte, breedte, kleur);
             break; // valide input, stop de loop
         } // else
     } // while
@@ -163,6 +163,6 @@ int main ( ) {
     gameLoop(Gobord);
 
     cout << "Spel afgelopen." << endl;
-    nuGobord.verwijderGobord();
+    Gobord.verwijderGobord();
     return 0;
 }//main
