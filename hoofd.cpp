@@ -179,11 +179,11 @@ void gameLoop (gobord &Gobord) {
     char choice; // input voor menukeuze
     bool speler1AanHetSpelen = true;
     while (true) {
+        Gobord.print( );
         if (isSpelAfgelopen(Gobord)) {
             cout << "HET SPEL IS AFGELOPEN" << endl;
             break;
         }
-        Gobord.print( );
         if (speler1AanHetSpelen) {
             if (Gobord.speler1 == 'm') {
                 stop = VraagMensMenu(Gobord, Gobord.speler1Kleur);
