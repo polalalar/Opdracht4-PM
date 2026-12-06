@@ -7,6 +7,7 @@
 
 // file hoofd.cc
 #include <iostream>
+#include <fstream>
 #include "gobord.h"
 using namespace std;
 
@@ -88,8 +89,8 @@ char getMenuChoice() {
 void initialiseerSpel (gobord &Gobord) {
     bool init_snel = true;
     if (init_snel) {
-        Gobord.maakGobord(10,6);
-        Gobord.zetDoelOpEenRij(4);
+        Gobord.maakGobord(5,5);
+        Gobord.zetDoelOpEenRij(5);
         Gobord.speler1 = 'm';
         Gobord.speler2 = 'c';
         return;
@@ -159,14 +160,21 @@ int isSpelAfgelopen (gobord &Gobord,bool speler1AanHetSpelen) {
     return 0;
 } // isSpelAfgelopen
 
+void printNummer(int nummer, ofstream &output) {
+    if (nummer >= 10) {
+        printNummer((nummer/10), output);
+    } // if
+    output.put('0' + (nummer%10));
+} // printNummer
+
 void simuleerSpellen (gobord &Gobord, bool speler1AanHetSpelen) {
-    int maxZetten = Gobord.hoogte*Gobord.breedte + 1;
+    int maxZetten = Gobord.hoogte*Gobord.breedte;
     cout << "Hoeveel spellen wilt u simuleren? (Max: 100000)" << endl << "> ";
     int spellen = readNummer(100000);
     int P1WinUitslagen[maxZetten];
     int P2WinUitslagen[maxZetten];
     int GelijkspelUitslagen[maxZetten];
-    for (int i = 0; i < Gobord.hoogte*Gobord.breedte; i++) {
+    for (int i = 0; i < maxZetten; i++) {
         P1WinUitslagen[i] = 0;
         P2WinUitslagen[i] = 0;
         GelijkspelUitslagen[i] = 0;
@@ -187,15 +195,16 @@ void simuleerSpellen (gobord &Gobord, bool speler1AanHetSpelen) {
             uitslag = isSpelAfgelopen(Gobord, speler1AanHetSpelen);
         } // while
         // true = speler 1 heeft de laatste winnede zet gedaan
+        // - 1 omdat het spel niet klaar is na 0 zetten.
         switch (uitslag) {
         case 1:
-            P1WinUitslagen[Gobord.gespeeldeZetten]++;
+            P1WinUitslagen[Gobord.gespeeldeZetten - 1]++;
             break;
         case 2:
-            P2WinUitslagen[Gobord.gespeeldeZetten]++;
+            P2WinUitslagen[Gobord.gespeeldeZetten - 1]++;
             break;
         case 3:
-            GelijkspelUitslagen[Gobord.gespeeldeZetten]++;
+            GelijkspelUitslagen[Gobord.gespeeldeZetten - 1]++;
             break;
         } // switch
 
@@ -204,7 +213,20 @@ void simuleerSpellen (gobord &Gobord, bool speler1AanHetSpelen) {
             Gobord.neemZetTerug();
         } // while
     } // for
-    cout << P1WinUitslagen[30] << endl;
+
+    ofstream output ("stats.txt", ios::out);
+    for (int i = 0; i < maxZetten; i++) {
+        printNummer(i + 1, output);
+        output.put(' ');
+        printNummer(P1WinUitslagen[i], output);
+        output.put(' ');
+        printNummer(P2WinUitslagen[i], output);
+        output.put(' ');
+        printNummer(GelijkspelUitslagen[i], output);
+        output.put('\n');
+    } // for
+
+    output.close();
 } // simuleerZetten
 
 // Functie om de mens een zet te laten doen.
