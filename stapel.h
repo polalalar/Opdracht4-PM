@@ -1,20 +1,26 @@
-#include "gobord.h"
+// informatie over de x en y positie van de zet
+class zet {
+    public:
+        int x;
+        int y;
+}; // zet
+
+class item {
+    public:
+        item ( );
+        item* beneden;
+        zet* info;
+}; // item
 
 class stapel {
     public:
         stapel ();
+        ~stapel ();
         bool isLeeg ();
-        void plaats (vakje* vakje);
-        void haal (vakje* &vakje);
+        void plaats (int x, int y);
+        void haalBovensteWeg ();
 
     private:
         item* bovenste;
 }; // stapel
 
-class item {
-    public:
-        item ( vakje* vakje );
-        item ( );
-        item* volgende;
-        vakje* info;
-}; // item

@@ -1,4 +1,6 @@
 // file gobord.h
+#include "stapel.h"
+
 class vakje {
     public:
         char kleur;       //     7 0 1
@@ -32,5 +34,8 @@ class gobord {
         int doelOpEenRij;
         char speler1, speler2;
         char speler1Kleur, speler2Kleur;
-        // TODO
+
+        stapel Stapel;
+
+        
 };//gobord

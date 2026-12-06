@@ -1,15 +1,11 @@
+#include <iostream>
+using namespace std;
 #include "stapel.h"
 
 item::item () {
-    volgende = nullptr;
+    beneden = nullptr;
     info = nullptr;
-}
-
-item::item (vakje* vakje) {
-    volgende = nullptr;
-    info = vakje;
-} // item::item
-
+} // item
 
 stapel::stapel () {
     bovenste = nullptr;
@@ -19,19 +15,29 @@ bool stapel::isLeeg () {
     return (bovenste == nullptr);
 } // stapel::isLeeg
 
-void stapel::plaats (vakje* vakje) {
+void stapel::plaats (int x, int y) {
+    zet* nieuweZet = new zet;
+    nieuweZet->x = x;
+    nieuweZet->y = y;
+
     item* temp = new item;
-    temp->info = vakje;
-    temp->volgende = bovenste;
+    temp->info = nieuweZet;
+    temp->beneden = bovenste;
     bovenste = temp;
 } // stapel::plaats
 
-void stapel::haal (vakje* &vakje) {
+void stapel::haalBovensteWeg () {
     if (isLeeg()) {
         return;
     } // if
     item* temp = bovenste;
-    vakje = bovenste->info;
-    bovenste = bovenste->volgende;
+    delete temp->info;
+    bovenste = bovenste->beneden;
     delete temp;
-} // stapel::haal
+} // stapel::haalBovensteWeg
+
+stapel::~stapel () {
+    while (bovenste != nullptr) {
+        haalBovensteWeg();
+    }
+} // stapel::~stapel

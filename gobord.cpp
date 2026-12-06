@@ -198,9 +198,7 @@ void gobord::speelZet(int x, int y, char kleur) {
 
     vakje* vakje = krijgVakje(x, y);
     vakje->kleur = kleur;
-    if (isAfgelopen(vakje)) {
-        cout << "END GAME" << endl; // TODO: dit moet dan het spel stoppen
-    } // if
+    Stapel.plaats(x,y);
 }// gobord::speelZet
 
 void gobord::randomZet(char kleur) {
