@@ -194,7 +194,6 @@ bool gobord::isBezet(int hoogte, int breedte) {
 
 // Speel een zet op het bord.
 void gobord::speelZet(int x, int y, char kleur) {
-    cout << "SPEEL ZET OP " << x << y << kleur << endl;
     if (isBezet(x,y)) {
         return;
     } // if
@@ -239,7 +238,6 @@ bool gobord::maaktZetXOpEenRij(vakje* startVakje) {
         // Propeert boven (0) en beneden (4) en verschuift dan door zodat het links boven en rechts onder vergelijkt.
         // + 1 omdat je startVakje ook voor 1 mee telt.
         int lengte = loopDirectie(startVakje,0 + i,startVakje->kleur) + loopDirectie(startVakje,4 + i,startVakje->kleur) + 1;
-        cout << lengte << " op een rij!!!!" << endl;
         if (lengte >= doelOpEenRij) {
             return true;
         } // if
