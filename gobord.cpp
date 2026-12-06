@@ -243,3 +243,13 @@ bool gobord::isAfgelopen(vakje* startVakje) {
     }
     return false;
 }
+
+void gobord::neemZetTerug () {
+    zet* ptr = Stapel.krijgBovensteZet();
+    if (ptr == nullptr) {
+        return;
+    }
+    vakje* vakje = krijgVakje(ptr->x, ptr->y);
+    vakje->kleur = '.';
+    Stapel.haalBovensteWeg();
+} // gobord::neemZetTerug

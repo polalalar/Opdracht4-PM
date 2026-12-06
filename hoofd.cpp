@@ -140,9 +140,9 @@ void speelZet (gobord &Gobord, char kleur) {
 
 // Functie om de mens een zet te laten doen.
 // Return is voor de stop functie
-bool vraagMensZet(gobord &Gobord, char speelKleur) {
+bool VraagMensMenu(gobord &Gobord, char speelKleur) {
     cout << "-------------------< Menu >-------------------" << endl;
-    cout << "[Z]et, [S]top" << endl;
+    cout << "[Z]et, [S]top, [T]erug" << endl;
     char choice = getMenuChoice();
     switch (choice) {
     case 'z':
@@ -151,11 +151,18 @@ bool vraagMensZet(gobord &Gobord, char speelKleur) {
     case 's':
         return true;
         break;
+    case 't':
+        cout << "TERUG" << endl;
+        Gobord.neemZetTerug();
+        Gobord.neemZetTerug();
+        Gobord.print();
+        return VraagMensMenu(Gobord,speelKleur);
+        break;
     default:
         cout << "Ongeldige keuze: " << choice << endl;
     } // switch
     return false;
-} // vraagMensZet
+} // VraagMensMenu
 
 void gameLoop (gobord &Gobord) {
     bool stop = false; // flag om het programma te stoppen
@@ -165,7 +172,7 @@ void gameLoop (gobord &Gobord) {
         Gobord.print( );
         if (speler1AanHetSpelen) {
             if (Gobord.speler1 == 'm') {
-                stop = vraagMensZet(Gobord, Gobord.speler1Kleur);
+                stop = VraagMensMenu(Gobord, Gobord.speler1Kleur);
             } // if
             else {
                 Gobord.randomZet(Gobord.speler1Kleur);
@@ -173,7 +180,7 @@ void gameLoop (gobord &Gobord) {
         } // if
         else {
             if (Gobord.speler2 == 'm') {
-                stop = vraagMensZet(Gobord, Gobord.speler2Kleur);
+                stop = VraagMensMenu(Gobord, Gobord.speler2Kleur);
             } // if
             else {
                 Gobord.randomZet(Gobord.speler2Kleur);

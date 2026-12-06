@@ -19,6 +19,7 @@ class stapel {
         bool isLeeg ();
         void plaats (int x, int y);
         void haalBovensteWeg ();
+        zet* krijgBovensteZet ();
 
     private:
         item* bovenste;

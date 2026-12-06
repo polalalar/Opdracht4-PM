@@ -41,3 +41,12 @@ stapel::~stapel () {
         haalBovensteWeg();
     }
 } // stapel::~stapel
+
+zet* stapel::krijgBovensteZet () {
+    if (bovenste == nullptr) {
+        return nullptr;
+    }
+    zet* ptr = bovenste->info;
+    return ptr;
+
+} // stapel::krijgBovensteZet
