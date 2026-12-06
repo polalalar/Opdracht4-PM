@@ -92,8 +92,6 @@ void initialiseerSpel (gobord &Gobord) {
         Gobord.zetDoelOpEenRij(4);
         Gobord.speler1 = 'm';
         Gobord.speler2 = 'c';
-        Gobord.speler1Kleur = 'O';
-        Gobord.speler2Kleur = 'X';
         return;
     }
     // Grootte bord
@@ -111,14 +109,9 @@ void initialiseerSpel (gobord &Gobord) {
     // Spelers (computer/mens)
     cout << "Is speler 1 een (M)ens of (C)omputer" << endl << "> ";
     Gobord.speler1 = getMenuChoice();
-    cout << "Wat is de speel kleur van speler 1?" << endl << "> ";
-    Gobord.speler1Kleur = getMenuChoice();
 
     cout << "Is speler 2 een (M)ens of (C)omputer" << endl << "> ";
     Gobord.speler2 = getMenuChoice();
-    cout << "Wat is de speel kleur van speler 2?" << endl << "> ";
-    Gobord.speler2Kleur = getMenuChoice();
-
 } // initialiseerSpel
 
 void speelZet (gobord &Gobord, char kleur) {
@@ -152,7 +145,6 @@ bool VraagMensMenu(gobord &Gobord, char speelKleur) {
         return true;
         break;
     case 't':
-        cout << "TERUG" << endl;
         Gobord.neemZetTerug();
         Gobord.neemZetTerug();
         Gobord.print();
@@ -164,11 +156,33 @@ bool VraagMensMenu(gobord &Gobord, char speelKleur) {
     return false;
 } // VraagMensMenu
 
+bool isSpelAfgelopen (gobord &Gobord) {
+    zet* ptr = Gobord.Stapel.krijgBovensteZet();
+    // als het de nullptr staat er niks op het bord, dus kan het niet afgelopen zijn.
+    if (ptr == nullptr) {
+        return false;
+    } // if
+    // krijgt het laatst gespeelde vakje
+    vakje* vakje = Gobord.krijgVakje(ptr->x, ptr->y);
+    if (Gobord.maaktZetXOpEenRij(vakje)) {
+        return true;
+    } // if
+    // als het bord vol is eindigt het spel
+    if (Gobord.gespeeldeZetten >= Gobord.breedte * Gobord.hoogte) {
+        return true;
+    } // if
+    return false;
+} // isSpelAfgelopen
+
 void gameLoop (gobord &Gobord) {
     bool stop = false; // flag om het programma te stoppen
     char choice; // input voor menukeuze
     bool speler1AanHetSpelen = true;
     while (true) {
+        if (isSpelAfgelopen(Gobord)) {
+            cout << "HET SPEL IS AFGELOPEN" << endl;
+            break;
+        }
         Gobord.print( );
         if (speler1AanHetSpelen) {
             if (Gobord.speler1 == 'm') {

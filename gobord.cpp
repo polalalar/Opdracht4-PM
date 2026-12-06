@@ -14,6 +14,9 @@ vakje::vakje ( ) {
 
 gobord::gobord ( ) {
     srand(42);
+    speler1Kleur = 'O';
+    speler2Kleur = 'X';
+    gespeeldeZetten = 0;
 }//gobord::gobord
 
 vakje* gobord::gobordMaakRij (int breedte) {
@@ -199,6 +202,7 @@ void gobord::speelZet(int x, int y, char kleur) {
     vakje* vakje = krijgVakje(x, y);
     vakje->kleur = kleur;
     Stapel.plaats(x,y);
+    gespeeldeZetten++;
 }// gobord::speelZet
 
 void gobord::randomZet(char kleur) {
@@ -228,8 +232,7 @@ int gobord::loopDirectie(vakje* startVakje, int directie, char kleur) {
     return lengte;
 } // gobord::loopDirectie
 
-// Check of het spel is afgelopen.
-bool gobord::isAfgelopen(vakje* startVakje) {
+bool gobord::maaktZetXOpEenRij(vakje* startVakje) {
     // TODO check of the bord vol zit / er geen nieuwe ruimte is voor meer vakjes
     // Checkt eerst of het laatste vakje een x op een rij vormt
     for (int i = 0; i < 4; i++) {
@@ -242,14 +245,15 @@ bool gobord::isAfgelopen(vakje* startVakje) {
         } // if
     }
     return false;
-}
+} // gobord::maaktZetXOpEenRij
 
 void gobord::neemZetTerug () {
     zet* ptr = Stapel.krijgBovensteZet();
     if (ptr == nullptr) {
         return;
-    }
+    } // if
     vakje* vakje = krijgVakje(ptr->x, ptr->y);
     vakje->kleur = '.';
     Stapel.haalBovensteWeg();
+    gespeeldeZetten--;
 } // gobord::neemZetTerug
