@@ -1,4 +1,5 @@
-// informatie over de x en y positie van de zet
+// file stapel.h
+
 class zet {
     public:
         int x;

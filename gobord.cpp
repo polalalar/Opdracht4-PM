@@ -131,18 +131,27 @@ void gobord::print ( ) {
     int index = 0; // index voor rijen
 
     // print nummering van de kolommen
-    cout << "  ";
+    cout << "   ";
     for (int i = 0; i<breedte; i++) {
-        cout << i << " ";
+        if (i < 10) {
+            cout << " " << i << " ";
+        } // if
+        else {
+            cout << i << " ";
+        } // else
     } // for
     cout << endl;
     while (huidigeRij != nullptr) {
-        cout << index << " ";
+        if (index < 10) {
+            cout << index << "  ";
+        } // if
+        else {
+            cout << index << " ";
+        } // else
         printRij(huidigeRij);
         huidigeRij = huidigeRij->buren[4];
         index++;
     } // while
-    // cout << vervolgSpellen() << " mogelijke vervolg spellen" << endl;
 } //gobord::print
 
 // Print een rij van het bord.
@@ -151,7 +160,7 @@ void gobord::printRij (vakje* rij) {
 
     while (huidigVakje != nullptr) {
         // Print het vakje met het juiste karakter.
-        cout << huidigVakje->kleur << " ";
+        cout << " " << huidigVakje->kleur << " ";
         huidigVakje = huidigVakje->buren[2]; // Volgend vakje
     } // while
     cout << endl;

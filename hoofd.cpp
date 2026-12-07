@@ -1,3 +1,5 @@
+// file hoofd.cpp
+
 // Opdracht 4 - Programmeermethoden - Gomoku
 // Auteurs: Jens van der Linden & Thijmen Rosenbrand
 // Studentnummers: s5205212 & s5225752
@@ -5,7 +7,6 @@
 // Versie: 1.0
 // Laatst aangepast: 07-12-2026
 
-// file hoofd.cc
 #include <iostream>
 #include <fstream>
 #include <climits>
