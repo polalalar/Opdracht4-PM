@@ -283,7 +283,8 @@ void gameLoop (gobord &Gobord) {
             cout << "HET SPEL IS AFGELOPEN" << endl;
             break;
         } // if
-        // If statements zodat als de gebruiker een mens is ze zelf de input kunnen doen.
+        // If statements zodat als de gebruiker een mens is,
+        // ze zelf de input kunnen doen.
         if (Gobord.gespeeldeZetten % 2 == 0) {
             if (Gobord.speler1 == 'm') {
                 stop = VraagMensMenu(Gobord);
