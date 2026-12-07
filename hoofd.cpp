@@ -216,15 +216,13 @@ void simuleerSpellen (gobord &Gobord) {
             Gobord.neemZetTerug();
         } // while
     } // for
-
+    
     // Schrijft de data naar de output file.
     ofstream output ("stats.txt", ios::out);
     for (int i = 0; i < maxZetten; i++) {
         printNummer(i + 1, output);
         output.put(' ');
-        printNummer(P1WinUitslagen[i], output);
-        output.put(' ');
-        printNummer(P2WinUitslagen[i], output);
+        printNummer(P1WinUitslagen[i] + P2WinUitslagen[i], output);
         output.put(' ');
         printNummer(GelijkspelUitslagen[i], output);
         output.put('\n');
@@ -236,7 +234,7 @@ void simuleerSpellen (gobord &Gobord) {
 
 // Functie om de mens een zet te laten doen.
 // Return is voor de stop functie.
-bool VraagMensMenu (gobord &Gobord) {
+bool vraagMensMenu (gobord &Gobord) {
     long long vervolgspellen = 0;
     cout << "-------------------< Menu >-------------------" << endl;
     cout << "[Z]et, [T]erug, S[i]muleer, [V]ervolgspellen, [S]top" << endl;
@@ -252,10 +250,10 @@ bool VraagMensMenu (gobord &Gobord) {
         Gobord.neemZetTerug();
         Gobord.neemZetTerug();
         Gobord.print();
-        return VraagMensMenu(Gobord);
+        return vraagMensMenu(Gobord);
     case 'i':
         simuleerSpellen(Gobord);
-        return VraagMensMenu(Gobord);
+        return vraagMensMenu(Gobord);
     case 'v':
         vervolgspellen = Gobord.vervolgSpellen();
         if (vervolgspellen == LLONG_MAX) {
@@ -265,12 +263,12 @@ bool VraagMensMenu (gobord &Gobord) {
         else {
             cout << "Aantal mogelijke vervolg spellen: " << vervolgspellen << endl;
         } // else
-        return VraagMensMenu(Gobord);
+        return vraagMensMenu(Gobord);
     default:
         cout << "Ongeldige keuze: " << choice << endl;
     } // switch
     return false;
-} // VraagMensMenu
+} // vraagMensMenu
 
 // Functie die de gameloop doet en checkt of het spel klaar is.
 // Zorgt er ook voor dat de gebruiker zetten kunnen doen.
@@ -287,7 +285,7 @@ void gameLoop (gobord &Gobord) {
         // ze zelf de input kunnen doen.
         if (Gobord.gespeeldeZetten % 2 == 0) {
             if (Gobord.speler1 == 'm') {
-                stop = VraagMensMenu(Gobord);
+                stop = vraagMensMenu(Gobord);
             } // if
             else {
                 Gobord.randomZet();
@@ -295,7 +293,7 @@ void gameLoop (gobord &Gobord) {
         } // if
         else {
             if (Gobord.speler2 == 'm') {
-                stop = VraagMensMenu(Gobord);
+                stop = vraagMensMenu(Gobord);
             } // if
             else {
                 Gobord.randomZet();
