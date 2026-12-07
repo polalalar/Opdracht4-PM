@@ -132,10 +132,7 @@ void speelZet (gobord &Gobord) {
 } // speelZet
 
 // Functie die help om te kijken of het spel is afgelopen en waarom.
-// 0 = spel niet afgelopen
-// 1 = speler 1 wint
-// 2 = speler 2 wint
-// 3 = gelijkspel
+// 0 = spel niet afgelopen, 3 = gelijkspel, 1/2 = speler 1/2 wint
 int isSpelAfgelopen (gobord &Gobord) {
     zet* ptr = Gobord.Stapel.krijgBovensteZet();
     // Geen zetten, dus het spel is niet afgelopen.
@@ -185,14 +182,12 @@ int simuleerEenSpel (gobord &Gobord, int &eindTotaalZetten) {
     while (Gobord.gespeeldeZetten > startAantalZetten) {
         Gobord.neemZetTerug();
     } // while
-
     return uitslag;
 }
 
 // Output de data naar het stats.txt bestand.
 void outputSimulatieData (int P1WinUitslagen[], int P2WinUitslagen[],
-    int GelijkspelUitslagen[], int maxZetten) {
-
+                          int GelijkspelUitslagen[], int maxZetten) {
     // Schrijft de data naar de output file.
     ofstream output ("stats.txt", ios::out);
     for (int i = 0; i < maxZetten; i++) {
@@ -203,7 +198,6 @@ void outputSimulatieData (int P1WinUitslagen[], int P2WinUitslagen[],
         printNummer(GelijkspelUitslagen[i], output);
         output.put('\n');
     } // for
-
     cout << "Simulatie voltooid, resultaten opgeslagen in stats.txt" << endl;
     output.close();
 }
@@ -242,7 +236,7 @@ void simuleerSpellen (gobord &Gobord) {
             break;
         } // switch
     } // for
-   outputSimulatieData(P1WinUitslagen,P2WinUitslagen,GelijkspelUitslagen,maxZetten);
+    outputSimulatieData(P1WinUitslagen,P2WinUitslagen,GelijkspelUitslagen,maxZetten);
 } // simuleerZetten
 
 // Functie om de mens een zet te laten doen.
@@ -284,7 +278,6 @@ bool vraagMensMenu (gobord &Gobord) {
 } // vraagMensMenu
 
 // Functie die de gameloop doet en checkt of het spel klaar is.
-// Zorgt er ook voor dat de gebruiker zetten kunnen doen.
 void gameLoop (gobord &Gobord) {
     bool stop = false; // Flag om het programma te stoppen.
     char choice; // Input voor menukeuze.
@@ -294,8 +287,7 @@ void gameLoop (gobord &Gobord) {
             cout << "HET SPEL IS AFGELOPEN" << endl;
             break;
         } // if
-        // If statements zodat als de gebruiker een mens is,
-        // ze zelf de input kunnen doen.
+        // Mensen moeten hun eigen zetten doen
         if (Gobord.gespeeldeZetten % 2 == 0) {
             if (Gobord.speler1 == 'm') {
                 stop = vraagMensMenu(Gobord);
@@ -329,11 +321,9 @@ void gameLoop (gobord &Gobord) {
 // Functie die alles aanroept en start.
 int main ( ) {
     gobord Gobord;
-    infoblokje();
-    initialiseerSpel(Gobord);
-
-    gameLoop(Gobord);
-
+    infoblokje(); // print infoblokje
+    initialiseerSpel(Gobord); // maak gobord en initialiseer instellingen
+    gameLoop(Gobord); // loop totdat het spel klaar is of de gebruiker stopt
     cout << "Spel afgelopen." << endl;
     Gobord.verwijder();
     return 0;
