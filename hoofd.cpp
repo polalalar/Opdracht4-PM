@@ -74,6 +74,7 @@ int readNummer(int max_num = 10000) {
     return num;
 } // readNummer
 
+// Krijgt een (kleine) letter die gebruikt kan worden voor de cases.
 char getMenuChoice() {
     char choice = cin.get(); // user input for menu choice
     while (!isLetter(choice)) {
@@ -87,6 +88,7 @@ char getMenuChoice() {
     return choice;
 } // getMenuChoice
 
+// Vragen die gesteld worden aan de gebruiker om het spel op te bouwen
 void initialiseerSpel (gobord &Gobord) {
     // Grootte bord
     cout << "Hoe hoog is het bord?" << endl << ">";
@@ -108,6 +110,9 @@ void initialiseerSpel (gobord &Gobord) {
     Gobord.speler2 = getMenuChoice();
 } // initialiseerSpel
 
+// Functie zodat de gebruiker op een bepaalde plek een zet kan spelen.
+// Als de gebruiker op een bezet vakje iets neer wil zetten, 
+// dan wordt er een nieuwe positie gevraagt.
 void speelZet (gobord &Gobord, char kleur) {
     int hoogte, breedte;
     while (true) {
@@ -125,6 +130,7 @@ void speelZet (gobord &Gobord, char kleur) {
     } // while
 } // speelZet
 
+// Functie die help om te kijken of het spel is afgelopen en waarom.
 // 0 = spel niet afgelopen
 // 1 = speler 1 wint
 // 2 = speler 2 wint
@@ -151,6 +157,7 @@ int isSpelAfgelopen (gobord &Gobord,bool speler1AanHetSpelen) {
     return 0;
 } // isSpelAfgelopen
 
+// Hulp functie zodat je een groter getal dan 9 kan putten in een output file.
 void printNummer(int nummer, ofstream &output) {
     if (nummer >= 10) {
         printNummer((nummer/10), output);
@@ -158,14 +165,18 @@ void printNummer(int nummer, ofstream &output) {
     output.put('0' + (nummer%10));
 } // printNummer
 
+// Functie die spellen kan simuleren
 void simuleerSpellen (gobord &Gobord, bool startSpeler) {
     int maxZetten = Gobord.hoogte*Gobord.breedte;
+    // Leest in hoeveel potjes moeten gesimuleerd worden.
     cout << "Hoeveel spellen wilt u simuleren? (Max: 100000)" << endl << "> ";
     int spellen = readNummer(100000);
     cout << "Simulatie van " << spellen << " spellen gestart..." << endl;
+    // Arrays om de uitslag van iedere simulatie op te slaan.
     int P1WinUitslagen[maxZetten];
     int P2WinUitslagen[maxZetten];
     int GelijkspelUitslagen[maxZetten];
+    // Zet de inhoud van alle arrays op 0.
     for (int i = 0; i < maxZetten; i++) {
         P1WinUitslagen[i] = 0;
         P2WinUitslagen[i] = 0;
@@ -184,10 +195,10 @@ void simuleerSpellen (gobord &Gobord, bool startSpeler) {
             else {
                 Gobord.randomZet(Gobord.speler2Kleur);
             } // else
+            // !speler1AanHetSpelen omdat de speler die speelt steeds wisselt
             speler1AanHetSpelen = !speler1AanHetSpelen;
             uitslag = isSpelAfgelopen(Gobord, speler1AanHetSpelen);
         } // while
-        // true = speler 1 heeft de laatste winnede zet gedaan
         // - 1 omdat het spel niet klaar is na 0 zetten.
         switch (uitslag) {
         case 1:
@@ -201,12 +212,13 @@ void simuleerSpellen (gobord &Gobord, bool startSpeler) {
             break;
         } // switch
 
-        // Neem de gespeelde zetten terug
+        // Neem de gespeelde zetten terug.
         while (Gobord.gespeeldeZetten > startAantalZetten) {
             Gobord.neemZetTerug();
         } // while
     } // for
 
+    // Schrijft de data naar de output file.
     ofstream output ("stats.txt", ios::out);
     for (int i = 0; i < maxZetten; i++) {
         printNummer(i + 1, output);
