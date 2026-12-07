@@ -31,7 +31,7 @@ class gobord {
         bool speldoelBereikt (int x, int y);
         bool isBordVol ();
         bool isKlaar ();
-        int vervolgSpellen ();
+        long long vervolgSpellen ();
         int loopDirectie (vakje* startVakje, int directie, char kleur);
         void neemZetTerug ();
 

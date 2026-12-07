@@ -8,6 +8,7 @@
 // file hoofd.cc
 #include <iostream>
 #include <fstream>
+#include <climits>
 #include "gobord.h"
 using namespace std;
 
@@ -224,6 +225,7 @@ void simuleerSpellen (gobord &Gobord, bool speler1AanHetSpelen) {
 // Functie om de mens een zet te laten doen.
 // Return is voor de stop functie
 bool VraagMensMenu (gobord &Gobord, char speelKleur, bool speler1AanHetSpelen) {
+    long long vervolgspellen = 0;
     cout << "-------------------< Menu >-------------------" << endl;
     cout << "[Z]et, [T]erug, S[i]muleer, [V]ervolgspellen, [S]top" << endl;
     char choice = getMenuChoice();
@@ -243,9 +245,14 @@ bool VraagMensMenu (gobord &Gobord, char speelKleur, bool speler1AanHetSpelen) {
         simuleerSpellen(Gobord, speler1AanHetSpelen);
         return VraagMensMenu(Gobord, speelKleur, speler1AanHetSpelen);
     case 'v':
-        cout << "Mogelijke vervolg spellen: " << Gobord.vervolgSpellen() << endl;
+        vervolgspellen = Gobord.vervolgSpellen();
+        if (vervolgspellen == LLONG_MAX) {
+            cout << "Aantal mogelijke vervolg spellen is te groot om te berekenen." << endl;
+        } // if
+        else {
+            cout << "Aantal mogelijke vervolg spellen: " << vervolgspellen << endl;
+        } // else
         return VraagMensMenu(Gobord, speelKleur, speler1AanHetSpelen);
-
     default:
         cout << "Ongeldige keuze: " << choice << endl;
     } // switch

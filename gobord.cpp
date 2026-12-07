@@ -1,9 +1,9 @@
 // file gobord.cc
 #include <iostream>
+#include <climits>
 #include "gobord.h"
+
 using namespace std;
-
-
 
 vakje::vakje ( ) {
     kleur = '.';
@@ -250,6 +250,7 @@ bool gobord::speldoelBereikt(int x, int y) {
     return false;
 } // gobord::speldoelBereikt
 
+// neem de laatste zet terug
 void gobord::neemZetTerug () {
     zet* ptr = Stapel.krijgBovensteZet();
     if (ptr == nullptr) {
@@ -261,6 +262,7 @@ void gobord::neemZetTerug () {
     gespeeldeZetten--;
 } // gobord::neemZetTerug
 
+// Check of het spel klaar is (iemand wint of bord is vol)
 bool gobord::isKlaar () {
     zet* ptr = Stapel.krijgBovensteZet();
     if (ptr == nullptr) {
@@ -269,12 +271,15 @@ bool gobord::isKlaar () {
     return (isBordVol() || speldoelBereikt(ptr->x, ptr->y));
 } // gobord::isKlaar
 
+// Check of het bord vol is
 bool gobord::isBordVol () {
     return (gespeeldeZetten >= breedte * hoogte);
 } // gobord::isBordVol
 
-int gobord::vervolgSpellen() {
-    int vervolgspellen = 0;
+
+// Functie om het aantal mogelijke vervolg spellen te berekenen
+long long gobord::vervolgSpellen() {
+    long long vervolgspellen = 0;
     if (isKlaar()) {
         return 1;
     } // if
@@ -289,7 +294,15 @@ int gobord::vervolgSpellen() {
                     kleur = speler2Kleur;
                 } // else
                 speelZet(h, b, kleur);
-                vervolgspellen += vervolgSpellen();
+
+                // Houd rekening met overflow van long long
+                long long temp_vervolgspellen = vervolgSpellen();
+                if (LLONG_MAX - vervolgspellen > temp_vervolgspellen) {
+                    vervolgspellen += temp_vervolgspellen;
+                } // if
+                else {
+                    return LLONG_MAX;
+                } // else
                 neemZetTerug();
             } // if
         } // for
