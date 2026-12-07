@@ -37,7 +37,6 @@ vakje* gobord::maakRij (int breedte) {
     return rijIngang;
 } // gobord::maakRij
 
-// Note: te lang
 // verbind de rijen met elkaar
 void gobord::verbindRijen (vakje* ingangBoven,vakje* ingangOnder) {
     // verbind de boven en onderkant
@@ -51,19 +50,14 @@ void gobord::verbindRijen (vakje* ingangBoven,vakje* ingangOnder) {
         OnderHulp = OnderHulp->buren[2];
     } // for
 
-    // verbind de rijen schuin met elkaar (1,3,5,7)
-    // dat is niet nodig als de breedte minder dan 2 is
-    if (breedte < 2) {
-        return;
-    } // if
     vakje* LinksBovenHulp = ingangBoven;
     vakje* LinksOnderHulp = ingangOnder;
-    // je weet zeker dat buur[2] bestaat door de if hierboven
     vakje* RechtsBovenHulp = ingangBoven->buren[2];
     vakje* RechtsOnderHulp = ingangOnder->buren[2];
 
-    while (RechtsBovenHulp != nullptr) { // Note: moet met while loop van vis volgens hoorcollege 3/12
+    while (RechtsBovenHulp != nullptr) {
         verbindVier(LinksBovenHulp, LinksOnderHulp, RechtsBovenHulp, RechtsOnderHulp);
+        
         // verschuif naar rechts.
         LinksBovenHulp = LinksBovenHulp->buren[2];
         LinksOnderHulp = LinksOnderHulp->buren[2];
@@ -72,7 +66,6 @@ void gobord::verbindRijen (vakje* ingangBoven,vakje* ingangOnder) {
     } // while
 } // gobord::verbindRijen
 
-// Note: is makkelijker om de 2 vakjes boven elkaar volledig te verbinden ipv een vierkant, zorgt voor vervelende loops
 void gobord::verbindVier (vakje* LinksBoven, vakje* LinksOnder, vakje* RechtsBoven, vakje* RechtsOnder) {
     // LinksBoven <-> RechtsOnder
     LinksBoven->buren[3] = RechtsOnder;
@@ -99,18 +92,18 @@ void gobord::maak (int nieuweHoogte, int nieuweBreedte) {
     } // for
 } // gobord::maak
 
+// Verwijder het bord + vakjes
 void gobord::verwijder ( ) {
-    cout << "CLEAN UP" << endl;
     if (ingang == nullptr) {
         return;
     } // if
-    vakje* nuRij = ingang;
+    vakje* huidigeRij = ingang;
     vakje* volgendeRij = ingang->buren[4];
-    verwijderRij(nuRij);
-    while (volgendeRij != nullptr) {
-        nuRij = volgendeRij;
+    verwijderRij(huidigeRij);
+    while (volgendeRij != nullptr) { // rij voor rij
+        huidigeRij = volgendeRij;
         volgendeRij = volgendeRij->buren[4];
-        verwijderRij(nuRij);;
+        verwijderRij(huidigeRij);
     } // while
 } //gobord::verwijder
 
@@ -118,14 +111,14 @@ void gobord::verwijder ( ) {
 void gobord::verwijderRij (vakje* rij) {
     vakje* vorigVakje = nullptr;
     vakje* nuVakje = rij;
-    for (int i = 0; i < breedte; i++) {
+    for (int i = 0; i < breedte; i++) { // links naar rechts
         vorigVakje = nuVakje;
         nuVakje = nuVakje->buren[2];
         delete vorigVakje;
     } // for
 } // gobord::verwijderRij
 
-// Print het bord.
+// Print het bord
 void gobord::print ( ) {
     vakje* huidigeRij = ingang;
     int index = 0; // index voor rijen
