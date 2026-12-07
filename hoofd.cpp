@@ -49,18 +49,19 @@ bool isLetter(char kar) {
 } // isLetter
 
 // Lees nummer van de gebruiker, met een maximum
-int readNummer(int max_num = 10000) {
-    int num = 0; // number to return
-    int max_num_reached = false; // flag to stop after reaching max_num
-    int next_num = 0; // next number to check if it exceeds max_num
-    char kar = cin.get(); // get the first character from input
-    
-    // Remove leading newlines
+int leesGetal(int max_num = 10000) {
+    int num = 0;
+    int max_num_reached = false;
+    // Wordt gebruikt om te kijken of het getal te groot wordt.
+    int next_num = 0; 
+    char kar = cin.get(); // Begin input
+
+    // Haal \n weg
     while (kar == '\n') {
         kar = cin.get();
     } // while
-    while (kar != '\n') { // Read until newline is found
-        // Discard numbers after max is reached
+    while (kar != '\n') { // Lees tot en met \n
+        // Doet niks meer met kar's als het nummer groot genoeg is
         if (isNummer(kar) && !max_num_reached) {
             next_num = num * 10 + kar - '0';
             if (next_num <= max_num) {
@@ -73,42 +74,43 @@ int readNummer(int max_num = 10000) {
         kar = cin.get(); // next iteration
     } // while
     return num;
-} // readNummer
+} // leesGetal
 
 // Krijgt een (kleine) letter die gebruikt kan worden voor de cases.
-char getMenuChoice() {
-    char choice = cin.get(); // user input for menu choice
+char krijgMenuKeuze() {
+    char choice = cin.get(); // Gebruiker input.
+    // Zorgt dat het een valide letter is.
     while (!isLetter(choice)) {
         choice = cin.get();	
     } // while
 
-    // Convert choice to lowercase if appliccable
+    // Zorgt ervoor dat de letter een kleine letter is
     if (choice >= 'A' && choice <= 'Z') {
-        choice += 'a' - 'A'; // A is before a in ASCII
+        choice += 'a' - 'A'; // A is voor a in ASCII
     } // if
     return choice;
-} // getMenuChoice
+} // krijgMenuKeuze
 
 // Vragen die gesteld worden aan de gebruiker om het spel op te bouwen
 void initialiseerSpel (gobord &Gobord) {
     // Grootte bord
     cout << "Hoe hoog is het bord?" << endl << ">";
-    int nieuweHoogte = readNummer();
+    int nieuweHoogte = leesGetal();
     cout << "Hoe breed is het bord?" << endl << ">";
-    int nieuweBreedte = readNummer();
+    int nieuweBreedte = leesGetal();
     Gobord.maak(nieuweHoogte,nieuweBreedte);
     
     // n op een rij
     cout << "Tot hoeveel op een rij wordt gespeeld?" << endl << "> ";
-    int doelOpEenRij = readNummer();
+    int doelOpEenRij = leesGetal();
     Gobord.zetDoelOpEenRij(doelOpEenRij);
     
     // Spelers (computer/mens)
     cout << "Is speler 1 een (M)ens of (C)omputer" << endl << "> ";
-    Gobord.speler1 = getMenuChoice();
+    Gobord.speler1 = krijgMenuKeuze();
 
     cout << "Is speler 2 een (M)ens of (C)omputer" << endl << "> ";
-    Gobord.speler2 = getMenuChoice();
+    Gobord.speler2 = krijgMenuKeuze();
 } // initialiseerSpel
 
 // Functie zodat de gebruiker op een bepaalde plek een zet kan spelen.
@@ -118,9 +120,9 @@ void speelZet (gobord &Gobord) {
     int hoogte, breedte;
     while (true) {
         cout << "Welke rij?" << endl << "> ";
-        hoogte = readNummer(Gobord.hoogte - 1);
+        hoogte = leesGetal(Gobord.hoogte - 1);
         cout << "Welke kolom?" << endl << "> ";
-        breedte = readNummer(Gobord.breedte - 1);
+        breedte = leesGetal(Gobord.breedte - 1);
         if (Gobord.isBezet(hoogte, breedte)) {
             cout << "Vakje is al bezet!" << endl;
         } // if
@@ -170,7 +172,7 @@ void simuleerSpellen (gobord &Gobord) {
     int maxZetten = Gobord.hoogte*Gobord.breedte;
     // Leest in hoeveel potjes moeten gesimuleerd worden.
     cout << "Hoeveel spellen wilt u simuleren? (Max: 100000)" << endl << "> ";
-    int spellen = readNummer(100000);
+    int spellen = leesGetal(100000);
     cout << "Simulatie van " << spellen << " spellen gestart..." << endl;
     // Arrays om de uitslag van iedere simulatie op te slaan.
     int P1WinUitslagen[maxZetten];
@@ -238,7 +240,7 @@ bool VraagMensMenu (gobord &Gobord) {
     long long vervolgspellen = 0;
     cout << "-------------------< Menu >-------------------" << endl;
     cout << "[Z]et, [T]erug, S[i]muleer, [V]ervolgspellen, [S]top" << endl;
-    char choice = getMenuChoice();
+    char choice = krijgMenuKeuze();
     switch (choice) {
     case 'z':
         speelZet(Gobord);
@@ -300,7 +302,7 @@ void gameLoop (gobord &Gobord) {
         
         if (stop) { // Gebruiker wil stoppen.
             cout << "Weet je zeker dat je wilt stoppen? (J/N)" << endl;
-            choice = getMenuChoice();
+            choice = krijgMenuKeuze();
             if (choice == 'j') {
                 return; // Stop de game loop.
             } // if
