@@ -17,7 +17,7 @@ gobord::gobord ( ) {
     speler1Kleur = 'O';
     speler2Kleur = 'X';
     gespeeldeZetten = 0;
-}//gobord::gobord
+} //gobord::gobord
 
 vakje* gobord::maakRij (int breedte) {
     vakje* rijIngang = nullptr;
@@ -209,7 +209,7 @@ void gobord::speelZet(int x, int y, char kleur) {
     vakje->kleur = kleur;
     Stapel.plaats(x,y);
     gespeeldeZetten++;
-}// gobord::speelZet
+} // gobord::speelZet
 
 void gobord::randomZet(char kleur) {
     int x = hoogte;
