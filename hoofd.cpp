@@ -114,8 +114,6 @@ void initialiseerSpel (gobord &Gobord) {
 } // initialiseerSpel
 
 // Functie zodat de gebruiker op een bepaalde plek een zet kan spelen.
-// Als de gebruiker op een bezet vakje iets neer wil zetten, 
-// dan wordt er een nieuwe positie gevraagt.
 void speelZet (gobord &Gobord) {
     int hoogte, breedte;
     while (true) {
@@ -124,7 +122,7 @@ void speelZet (gobord &Gobord) {
         cout << "Welke kolom?" << endl << "> ";
         breedte = leesGetal(Gobord.breedte - 1);
         if (Gobord.isBezet(hoogte, breedte)) {
-            cout << "Vakje is al bezet!" << endl;
+            cout << "Vakje is al bezet!" << endl; // invalide input, vraag opnieuw
         } // if
         else {
             Gobord.speelZet(hoogte, breedte);
