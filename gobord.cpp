@@ -295,13 +295,8 @@ long long gobord::vervolgSpellen() {
     } // if
     for (int h = 0; h < hoogte; h++) {
         for (int b = 0; b < breedte; b++) {
-            // Bespaar tijd bij berekenen van veel vervolgspellen.
-            if (vervolgspellen == LLONG_MAX) {
-                return LLONG_MAX;
-            } // if
             if (!isBezet(h, b)) {
                 speelZet(h, b);
-
                 // Houd rekening met overflow van long long
                 long long temp_vervolgspellen = vervolgSpellen();
                 if (LLONG_MAX - vervolgspellen < temp_vervolgspellen) {
