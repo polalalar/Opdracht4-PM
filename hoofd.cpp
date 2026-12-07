@@ -13,7 +13,7 @@
 #include "gobord.h"
 using namespace std;
 
-// Print een infoblokje met informatie van de mensen die het programma gemaakt hebben.
+// Print een infoblokje
 void infoblokje() {
     cout << "-----------------------------------------------------------"
         << endl
@@ -36,7 +36,7 @@ void infoblokje() {
         << endl
         << "BESCHRIJVING" //TODO
         << endl << endl << endl;
-} // infoblock
+} // infoblokje
 
 // Check if a character is a number (0-9)
 bool isNummer(char inputChar) {
@@ -114,7 +114,7 @@ void initialiseerSpel (gobord &Gobord) {
 // Functie zodat de gebruiker op een bepaalde plek een zet kan spelen.
 // Als de gebruiker op een bezet vakje iets neer wil zetten, 
 // dan wordt er een nieuwe positie gevraagt.
-void speelZet (gobord &Gobord, char kleur) {
+void speelZet (gobord &Gobord) {
     int hoogte, breedte;
     while (true) {
         cout << "Welke rij?" << endl << "> ";
@@ -125,7 +125,7 @@ void speelZet (gobord &Gobord, char kleur) {
             cout << "Vakje is al bezet!" << endl;
         } // if
         else {
-            Gobord.speelZet(hoogte, breedte, kleur);
+            Gobord.speelZet(hoogte, breedte);
             break; // valide input, stop de loop
         } // else
     } // while
@@ -136,23 +136,22 @@ void speelZet (gobord &Gobord, char kleur) {
 // 1 = speler 1 wint
 // 2 = speler 2 wint
 // 3 = gelijkspel
-int isSpelAfgelopen (gobord &Gobord,bool speler1AanHetSpelen) {
+int isSpelAfgelopen (gobord &Gobord) {
     zet* ptr = Gobord.Stapel.krijgBovensteZet();
-    // als het de nullptr staat er niks op het bord, dus kan het niet afgelopen zijn.
+    // Geen zetten, dus het spel is niet afgelopen.
     if (ptr == nullptr) {
         return 0;
     } // if
+    // Een speler heeft gewonnen
     if (Gobord.speldoelBereikt(ptr->x, ptr->y)) {
-        // als dit waar is heeft speler 2 gewonnen want die heeft de laatste zet gedaan.
-        if (speler1AanHetSpelen) {
-            return 2;
+        if (Gobord.gespeeldeZetten % 2 == 0) {
+            return 2; // speler 2 heeft gewonnen
         } // if
         else {
-            return 1;
+            return 1; // speler 1 heeft gewonnen
         } // else
     } // if
-    // als het bord vol is eindigt het spel
-    if (Gobord.gespeeldeZetten >= Gobord.breedte * Gobord.hoogte) {
+    if (Gobord.isBordVol()) {
         return 3;
     } // if
     return 0;
@@ -167,7 +166,7 @@ void printNummer(int nummer, ofstream &output) {
 } // printNummer
 
 // Functie die spellen kan simuleren
-void simuleerSpellen (gobord &Gobord, bool startSpeler) {
+void simuleerSpellen (gobord &Gobord) {
     int maxZetten = Gobord.hoogte*Gobord.breedte;
     // Leest in hoeveel potjes moeten gesimuleerd worden.
     cout << "Hoeveel spellen wilt u simuleren? (Max: 100000)" << endl << "> ";
@@ -184,21 +183,18 @@ void simuleerSpellen (gobord &Gobord, bool startSpeler) {
         GelijkspelUitslagen[i] = 0;
     } // for
     for (int i = 0; i < spellen; i++) {
-        bool speler1AanHetSpelen = startSpeler;
         int startAantalZetten = Gobord.gespeeldeZetten;
         srand(i);
-        int uitslag = isSpelAfgelopen(Gobord, speler1AanHetSpelen);
+        int uitslag = isSpelAfgelopen(Gobord);
         // speel tot het spel klaar is
         while (uitslag == 0) {
-            if (speler1AanHetSpelen) {
-                Gobord.randomZet(Gobord.speler1Kleur);
+            if (Gobord.gespeeldeZetten % 2 == 0) {
+                Gobord.randomZet();
             } // if
             else {
-                Gobord.randomZet(Gobord.speler2Kleur);
+                Gobord.randomZet();
             } // else
-            // !speler1AanHetSpelen omdat de speler die speelt steeds wisselt
-            speler1AanHetSpelen = !speler1AanHetSpelen;
-            uitslag = isSpelAfgelopen(Gobord, speler1AanHetSpelen);
+            uitslag = isSpelAfgelopen(Gobord);
         } // while
         // - 1 omdat het spel niet klaar is na 0 zetten.
         switch (uitslag) {
@@ -238,14 +234,14 @@ void simuleerSpellen (gobord &Gobord, bool startSpeler) {
 
 // Functie om de mens een zet te laten doen.
 // Return is voor de stop functie.
-bool VraagMensMenu (gobord &Gobord, char speelKleur, bool speler1AanHetSpelen) {
+bool VraagMensMenu (gobord &Gobord) {
     long long vervolgspellen = 0;
     cout << "-------------------< Menu >-------------------" << endl;
     cout << "[Z]et, [T]erug, S[i]muleer, [V]ervolgspellen, [S]top" << endl;
     char choice = getMenuChoice();
     switch (choice) {
     case 'z':
-        speelZet(Gobord, speelKleur);
+        speelZet(Gobord);
         break;
     case 's':
         return true;
@@ -254,10 +250,10 @@ bool VraagMensMenu (gobord &Gobord, char speelKleur, bool speler1AanHetSpelen) {
         Gobord.neemZetTerug();
         Gobord.neemZetTerug();
         Gobord.print();
-        return VraagMensMenu(Gobord, speelKleur, speler1AanHetSpelen);
+        return VraagMensMenu(Gobord);
     case 'i':
-        simuleerSpellen(Gobord, speler1AanHetSpelen);
-        return VraagMensMenu(Gobord, speelKleur, speler1AanHetSpelen);
+        simuleerSpellen(Gobord);
+        return VraagMensMenu(Gobord);
     case 'v':
         vervolgspellen = Gobord.vervolgSpellen();
         if (vervolgspellen == LLONG_MAX) {
@@ -266,7 +262,7 @@ bool VraagMensMenu (gobord &Gobord, char speelKleur, bool speler1AanHetSpelen) {
         else {
             cout << "Aantal mogelijke vervolg spellen: " << vervolgspellen << endl;
         } // else
-        return VraagMensMenu(Gobord, speelKleur, speler1AanHetSpelen);
+        return VraagMensMenu(Gobord);
     default:
         cout << "Ongeldige keuze: " << choice << endl;
     } // switch
@@ -278,28 +274,27 @@ bool VraagMensMenu (gobord &Gobord, char speelKleur, bool speler1AanHetSpelen) {
 void gameLoop (gobord &Gobord) {
     bool stop = false; // Flag om het programma te stoppen.
     char choice; // Input voor menukeuze.
-    bool speler1AanHetSpelen = true;
     while (true) {
         Gobord.print( );
-        if (isSpelAfgelopen(Gobord,speler1AanHetSpelen) != 0) {
+        if (isSpelAfgelopen(Gobord) != 0) {
             cout << "HET SPEL IS AFGELOPEN" << endl;
             break;
         } // if
         // If statements zodat als de gebruiker een mens is ze zelf de input kunnen doen.
-        if (speler1AanHetSpelen) {
+        if (Gobord.gespeeldeZetten % 2 == 0) {
             if (Gobord.speler1 == 'm') {
-                stop = VraagMensMenu(Gobord, Gobord.speler1Kleur, speler1AanHetSpelen);
+                stop = VraagMensMenu(Gobord);
             } // if
             else {
-                Gobord.randomZet(Gobord.speler1Kleur);
+                Gobord.randomZet();
             } // else
         } // if
         else {
             if (Gobord.speler2 == 'm') {
-                stop = VraagMensMenu(Gobord, Gobord.speler2Kleur, speler1AanHetSpelen);
+                stop = VraagMensMenu(Gobord);
             } // if
             else {
-                Gobord.randomZet(Gobord.speler2Kleur);
+                Gobord.randomZet();
             } // else
         } // else
         
@@ -313,7 +308,6 @@ void gameLoop (gobord &Gobord) {
                 stop = false; // Reset de stop flag.
             } // else
         } // if
-        speler1AanHetSpelen = !speler1AanHetSpelen;
     } // while
 } // gameLoop
 

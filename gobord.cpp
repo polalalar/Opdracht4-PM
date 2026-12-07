@@ -56,7 +56,8 @@ void gobord::verbindRijen (vakje* ingangBoven,vakje* ingangOnder) {
     vakje* RechtsOnderHulp = ingangOnder->buren[2];
 
     while (RechtsBovenHulp != nullptr) {
-        verbindVier(LinksBovenHulp, LinksOnderHulp, RechtsBovenHulp, RechtsOnderHulp);
+        verbindVier(LinksBovenHulp, LinksOnderHulp, 
+                    RechtsBovenHulp, RechtsOnderHulp);
         
         // verschuif naar rechts.
         LinksBovenHulp = LinksBovenHulp->buren[2];
@@ -66,7 +67,8 @@ void gobord::verbindRijen (vakje* ingangBoven,vakje* ingangOnder) {
     } // while
 } // gobord::verbindRijen
 
-void gobord::verbindVier (vakje* LinksBoven, vakje* LinksOnder, vakje* RechtsBoven, vakje* RechtsOnder) {
+void gobord::verbindVier (vakje* LinksBoven, vakje* LinksOnder, 
+                          vakje* RechtsBoven, vakje* RechtsOnder) {
     // LinksBoven <-> RechtsOnder
     LinksBoven->buren[3] = RechtsOnder;
     RechtsOnder->buren[7] = LinksBoven;
@@ -193,25 +195,25 @@ bool gobord::isBezet(int hoogte, int breedte) {
 } // gobord::isBezet
 
 // Speel een zet op het bord.
-void gobord::speelZet(int x, int y, char kleur) {
+void gobord::speelZet(int x, int y) {
     if (isBezet(x,y)) {
         return;
     } // if
 
     vakje* vakje = krijgVakje(x, y);
-    vakje->kleur = kleur;
+    vakje->kleur = selecteerKleur();
     Stapel.plaats(x,y);
     gespeeldeZetten++;
 } // gobord::speelZet
 
-void gobord::randomZet(char kleur) {
+void gobord::randomZet() {
     int x = hoogte;
     int y = breedte;
     while (isBezet(x, y)) {
         x = rand() % hoogte;
         y = rand() % breedte;
     } // while
-    speelZet(x, y, kleur);
+    speelZet(x, y);
 } // gobord::randomZet
 
 // Zet de doelOpEenRij variabele met een geldige waarde
@@ -221,10 +223,10 @@ void gobord::zetDoelOpEenRij(int doel) {
 } // gobord::zetDoelOpEenRij
 
 // Wordt gebruikt om te kijken hoeveel van dezelfde kleuren op een lijn zitten
-int gobord::loopDirectie(vakje* startVakje, int directie, char kleur) {
+int gobord::loopDirectie(vakje* startVakje, int directie) {
     int lengte = 0;
     vakje* hulp = startVakje->buren[directie];
-    while (hulp != nullptr && hulp->kleur == kleur) {
+    while (hulp != nullptr && hulp->kleur == selecteerKleur()) {
         lengte++;
         hulp = hulp->buren[directie];
     } // while
@@ -240,8 +242,8 @@ bool gobord::speldoelBereikt(int x, int y) {
     for (int i = 0; i < 4; i++) {
         // Check voor iedere richting ook het tegenovergestelde 
         // + 1 voor gegeven vakje
-        int lengte = loopDirectie(startVakje,0 + i,startVakje->kleur) 
-        + loopDirectie(startVakje,4 + i,startVakje->kleur) + 1;
+        int lengte = loopDirectie(startVakje,0 + i) 
+        + loopDirectie(startVakje,4 + i) + 1;
         if (lengte >= doelOpEenRij) {
             return true;
         } // if
@@ -275,6 +277,15 @@ bool gobord::isBordVol () {
     return (gespeeldeZetten >= breedte * hoogte);
 } // gobord::isBordVol
 
+// Hulpfunctie voor het selecteren van een speler
+char gobord::selecteerKleur () {
+    if (gespeeldeZetten % 2 == 0) {
+        return speler1Kleur;
+    } // if
+    else {
+        return speler2Kleur;
+    } // else 
+}
 
 // Functie om het aantal mogelijke vervolg spellen te berekenen
 long long gobord::vervolgSpellen() {
@@ -289,14 +300,7 @@ long long gobord::vervolgSpellen() {
                 return LLONG_MAX;
             } // if
             if (!isBezet(h, b)) {
-                char kleur = '.';
-                if (gespeeldeZetten % 2 == 0) {
-                    kleur = speler1Kleur;
-                } // if
-                else {
-                    kleur = speler2Kleur;
-                } // else
-                speelZet(h, b, kleur);
+                speelZet(h, b);
 
                 // Houd rekening met overflow van long long
                 long long temp_vervolgspellen = vervolgSpellen();

@@ -19,6 +19,9 @@ class gobord {
         // Hulpfunctie om een vakje te krijgen op het bord
         vakje* krijgVakje (int m, int n);
 
+        // Hulpfunctie voor het selecteren van een speler
+        char selecteerKleur ();
+
     public:
         // Constructor
         gobord ( );
@@ -31,7 +34,8 @@ class gobord {
         vakje* maakRij (int breedte);
         // Verbind de rijen om het bord te maken
         void verbindRijen (vakje* ingangBoven, vakje* ingangOnder);
-        void verbindVier (vakje* LinksBoven, vakje* LinksOnder, vakje* RechtsBoven, vakje* RechtsOnder);
+        void verbindVier (vakje* LinksBoven, vakje* LinksOnder, 
+                          vakje* RechtsBoven, vakje* RechtsOnder);
         
         // Print het bord
         void print ();
@@ -42,8 +46,8 @@ class gobord {
         void verwijderRij (vakje* rij);
 
         // Zetten op het bord
-        void speelZet (int x, int y,char kleur);
-        void randomZet (char kleur);
+        void speelZet (int x, int y);
+        void randomZet ();
         void neemZetTerug ();
 
         // Check of een vakje bezet is
@@ -53,7 +57,7 @@ class gobord {
         void zetDoelOpEenRij (int doel);
 
         // Check of het spel klaar is
-        int loopDirectie (vakje* startVakje, int directie, char kleur);
+        int loopDirectie (vakje* startVakje, int directie);
         bool speldoelBereikt (int x, int y);
         bool isBordVol ();
         bool isKlaar ();
