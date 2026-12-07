@@ -95,7 +95,7 @@ void initialiseerSpel (gobord &Gobord) {
     int nieuweHoogte = readNummer();
     cout << "Hoe breed is het bord?" << endl << ">";
     int nieuweBreedte = readNummer();
-    Gobord.maakGobord(nieuweHoogte,nieuweBreedte);
+    Gobord.maak(nieuweHoogte,nieuweBreedte);
     
     // n op een rij
     cout << "Tot hoeveel op een rij wordt gespeeld?" << endl << "> ";
@@ -325,6 +325,6 @@ int main ( ) {
     gameLoop(Gobord);
 
     cout << "Spel afgelopen." << endl;
-    Gobord.verwijderGobord();
+    Gobord.verwijder();
     return 0;
 } // main

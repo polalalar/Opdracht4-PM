@@ -9,8 +9,8 @@ vakje::vakje ( ) {
     kleur = '.';
     for (int i = 0; i < 8; i++) {
         buren[i] = nullptr;
-    }
-}
+    } // for
+} // vakje::vakje
 
 gobord::gobord ( ) {
     srand(42);
@@ -19,7 +19,7 @@ gobord::gobord ( ) {
     gespeeldeZetten = 0;
 }//gobord::gobord
 
-vakje* gobord::gobordMaakRij (int breedte) {
+vakje* gobord::maakRij (int breedte) {
     vakje* rijIngang = nullptr;
     vakje* vorig_vakje = nullptr;
     for (int i = 0; i < breedte; i++) {
@@ -35,7 +35,7 @@ vakje* gobord::gobordMaakRij (int breedte) {
         vorig_vakje = nieuw_vakje;
     } // for
     return rijIngang;
-} // gobord::gobordMaakRij
+} // gobord::maakRij
 
 // Note: te lang
 // verbind de rijen met elkaar
@@ -51,28 +51,25 @@ void gobord::verbindRijen (vakje* ingangBoven,vakje* ingangOnder) {
         OnderHulp = OnderHulp->buren[2];
     } // for
 
-    // nadat de for loop klaar is zijn BovenHulp en OnderHulp nullptr's
-
     // verbind de rijen schuin met elkaar (1,3,5,7)
     // dat is niet nodig als de breedte minder dan 2 is
     if (breedte < 2) {
         return;
-    }
+    } // if
     vakje* LinksBovenHulp = ingangBoven;
     vakje* LinksOnderHulp = ingangOnder;
     // je weet zeker dat buur[2] bestaat door de if hierboven
     vakje* RechtsBovenHulp = ingangBoven->buren[2];
     vakje* RechtsOnderHulp = ingangOnder->buren[2];
 
-    for (int i = 0; i < breedte - 1; i++) { // Note: moet met while loop van vis volgens hoorcollege 3/12
+    while (RechtsBovenHulp != nullptr) { // Note: moet met while loop van vis volgens hoorcollege 3/12
         verbindVier(LinksBovenHulp, LinksOnderHulp, RechtsBovenHulp, RechtsOnderHulp);
         // verschuif naar rechts.
         LinksBovenHulp = LinksBovenHulp->buren[2];
         LinksOnderHulp = LinksOnderHulp->buren[2];
-        // deze worden nullptr's op de laatste iteratie
         RechtsBovenHulp = RechtsBovenHulp->buren[2];
         RechtsOnderHulp = RechtsOnderHulp->buren[2];
-    } // for
+    } // while
 } // gobord::verbindRijen
 
 // Note: is makkelijker om de 2 vakjes boven elkaar volledig te verbinden ipv een vierkant, zorgt voor vervelende loops
@@ -86,12 +83,12 @@ void gobord::verbindVier (vakje* LinksBoven, vakje* LinksOnder, vakje* RechtsBov
 } // gobord::verbindVier
 
 // Maak een nieuw bord met de gegeven hoogte en breedte.
-void gobord::maakGobord (int nieuweHoogte, int nieuweBreedte) {
+void gobord::maak (int nieuweHoogte, int nieuweBreedte) {
     hoogte = max(1, nieuweHoogte);
     breedte = max(1, nieuweBreedte);
     vakje* vorigeRijIngang = nullptr;
     for (int i = 0; i < hoogte; i++) {
-        vakje* rijPtr = gobordMaakRij(breedte);
+        vakje* rijPtr = maakRij(breedte);
         if (i == 0) {
             ingang = rijPtr;
         } // if
@@ -100,9 +97,9 @@ void gobord::maakGobord (int nieuweHoogte, int nieuweBreedte) {
         } // else
         vorigeRijIngang = rijPtr;
     } // for
-} // gobord::maakGobord
+} // gobord::maak
 
-void gobord::verwijderGobord ( ) {
+void gobord::verwijder ( ) {
     cout << "CLEAN UP" << endl;
     if (ingang == nullptr) {
         return;
@@ -115,7 +112,7 @@ void gobord::verwijderGobord ( ) {
         volgendeRij = volgendeRij->buren[4];
         verwijderRij(nuRij);;
     } // while
-} //gobord::verwijderGobord
+} //gobord::verwijder
 
 // Verwijder een rij van het bord.
 void gobord::verwijderRij (vakje* rij) {
@@ -285,6 +282,10 @@ long long gobord::vervolgSpellen() {
     } // if
     for (int h = 0; h < hoogte; h++) {
         for (int b = 0; b < breedte; b++) {
+            // Bespaar tijd bij berekenen van veel vervolgspellen.
+            if (vervolgspellen == LLONG_MAX) {
+                return LLONG_MAX;
+            } // if
             if (!isBezet(h, b)) {
                 char kleur = '.';
                 if (gespeeldeZetten % 2 == 0) {
@@ -297,12 +298,10 @@ long long gobord::vervolgSpellen() {
 
                 // Houd rekening met overflow van long long
                 long long temp_vervolgspellen = vervolgSpellen();
-                if (LLONG_MAX - vervolgspellen > temp_vervolgspellen) {
-                    vervolgspellen += temp_vervolgspellen;
-                } // if
-                else {
+                if (LLONG_MAX - vervolgspellen < temp_vervolgspellen) {
                     return LLONG_MAX;
-                } // else
+                } // if
+                vervolgspellen += temp_vervolgspellen;
                 neemZetTerug();
             } // if
         } // for

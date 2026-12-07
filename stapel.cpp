@@ -39,13 +39,13 @@ void stapel::haalBovensteWeg () {
 stapel::~stapel () {
     while (bovenste != nullptr) {
         haalBovensteWeg();
-    }
+    } // while
 } // stapel::~stapel
 
 zet* stapel::krijgBovensteZet () {
     if (bovenste == nullptr) {
         return nullptr;
-    }
+    } // if
     zet* ptr = bovenste->info;
     return ptr;
 

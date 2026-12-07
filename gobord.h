@@ -10,37 +10,64 @@ class vakje {
 
 class gobord {
     private:
+        // De ingang van het bord
         vakje* ingang;
-        // TODO
+
+        // Het doel van het spel (aantal op een rij)
+        int doelOpEenRij;
+        
+        // Hulpfunctie om een vakje te krijgen op het bord
+        vakje* krijgVakje (int m, int n);
+
     public:
-        int breedte, hoogte;
+        // Constructor
         gobord ( );
-        void maakGobord (int hoogte, int breedte);
-        vakje* gobordMaakRij (int breedte);
+
+        // De hoogte en breedte van het bord
+        int breedte, hoogte;
+
+        // Maak het bord
+        void maak (int hoogte, int breedte);
+        vakje* maakRij (int breedte);
+        // Verbind de rijen om het bord te maken
         void verbindRijen (vakje* ingangBoven, vakje* ingangOnder);
         void verbindVier (vakje* LinksBoven, vakje* LinksOnder, vakje* RechtsBoven, vakje* RechtsOnder);
-        vakje* krijgVakje (int m, int n);
-        void verwijderRij (vakje* rij);
+        
+        // Print het bord
+        void print ();
         void printRij (vakje* rij);
-        void verwijderGobord ();
+
+        // Verwijder het bord
+        void verwijder ();
+        void verwijderRij (vakje* rij);
+
+        // Zetten op het bord
         void speelZet (int x, int y,char kleur);
         void randomZet (char kleur);
-        void print ();
+        void neemZetTerug ();
+
+        // Check of een vakje bezet is
         bool isBezet (int hoogte, int breedte);
+
+        // Speldoel
         void zetDoelOpEenRij (int doel);
+
+        // Check of het spel klaar is
+        int loopDirectie (vakje* startVakje, int directie, char kleur);
         bool speldoelBereikt (int x, int y);
         bool isBordVol ();
         bool isKlaar ();
-        long long vervolgSpellen ();
-        int loopDirectie (vakje* startVakje, int directie, char kleur);
-        void neemZetTerug ();
 
-        int doelOpEenRij;
+        // Bepaal aantal mogelijke vervolgspellen
+        long long vervolgSpellen ();
+
+        // Spelers
         char speler1, speler2;
         char speler1Kleur, speler2Kleur;
 
-        stapel Stapel;
+        // Aantal gespeelde zetten
         int gespeeldeZetten;
 
-        
+        // De stapel van zetten
+        stapel Stapel;
 };//gobord
