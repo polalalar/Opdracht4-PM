@@ -167,6 +167,49 @@ void printNummer(int nummer, ofstream &output) {
     output.put('0' + (nummer%10));
 } // printNummer
 
+// Hulp functie die 1 spel simuleert.
+int simuleerEenSpel (gobord &Gobord, int &eindTotaalZetten) {
+    int startAantalZetten = Gobord.gespeeldeZetten;
+    int uitslag = isSpelAfgelopen(Gobord);
+    // speel tot het spel klaar is
+    while (uitslag == 0) {
+        if (Gobord.gespeeldeZetten % 2 == 0) {
+            Gobord.randomZet();
+        } // if
+        else {
+            Gobord.randomZet();
+        } // else
+        uitslag = isSpelAfgelopen(Gobord);
+    } // while
+    eindTotaalZetten = Gobord.gespeeldeZetten - 1;
+
+    // Neem de gespeelde zetten terug.
+    while (Gobord.gespeeldeZetten > startAantalZetten) {
+        Gobord.neemZetTerug();
+    } // while
+
+    return uitslag;
+}
+
+// Output de data naar het stats.txt bestand.
+void outputSimulatieData (int P1WinUitslagen[], int P2WinUitslagen[],
+    int GelijkspelUitslagen[], int maxZetten) {
+
+    // Schrijft de data naar de output file.
+    ofstream output ("stats.txt", ios::out);
+    for (int i = 0; i < maxZetten; i++) {
+        printNummer(i + 1, output);
+        output.put(' ');
+        printNummer(P1WinUitslagen[i] + P2WinUitslagen[i], output);
+        output.put(' ');
+        printNummer(GelijkspelUitslagen[i], output);
+        output.put('\n');
+    } // for
+
+    cout << "Simulatie voltooid, resultaten opgeslagen in stats.txt" << endl;
+    output.close();
+}
+
 // Functie die spellen kan simuleren
 void simuleerSpellen (gobord &Gobord) {
     int maxZetten = Gobord.hoogte*Gobord.breedte;
@@ -185,51 +228,23 @@ void simuleerSpellen (gobord &Gobord) {
         GelijkspelUitslagen[i] = 0;
     } // for
     for (int i = 0; i < spellen; i++) {
-        int startAantalZetten = Gobord.gespeeldeZetten;
         srand(i);
-        int uitslag = isSpelAfgelopen(Gobord);
-        // speel tot het spel klaar is
-        while (uitslag == 0) {
-            if (Gobord.gespeeldeZetten % 2 == 0) {
-                Gobord.randomZet();
-            } // if
-            else {
-                Gobord.randomZet();
-            } // else
-            uitslag = isSpelAfgelopen(Gobord);
-        } // while
+        int eindTotaalZetten = 0;
+        int uitslag = simuleerEenSpel(Gobord, eindTotaalZetten);
         // - 1 omdat het spel niet klaar is na 0 zetten.
         switch (uitslag) {
         case 1:
-            P1WinUitslagen[Gobord.gespeeldeZetten - 1]++;
+            P1WinUitslagen[eindTotaalZetten]++;
             break;
         case 2:
-            P2WinUitslagen[Gobord.gespeeldeZetten - 1]++;
+            P2WinUitslagen[eindTotaalZetten]++;
             break;
         case 3:
-            GelijkspelUitslagen[Gobord.gespeeldeZetten - 1]++;
+            GelijkspelUitslagen[eindTotaalZetten]++;
             break;
         } // switch
-
-        // Neem de gespeelde zetten terug.
-        while (Gobord.gespeeldeZetten > startAantalZetten) {
-            Gobord.neemZetTerug();
-        } // while
     } // for
-    
-    // Schrijft de data naar de output file.
-    ofstream output ("stats.txt", ios::out);
-    for (int i = 0; i < maxZetten; i++) {
-        printNummer(i + 1, output);
-        output.put(' ');
-        printNummer(P1WinUitslagen[i] + P2WinUitslagen[i], output);
-        output.put(' ');
-        printNummer(GelijkspelUitslagen[i], output);
-        output.put('\n');
-    } // for
-
-    cout << "Simulatie voltooid, resultaten opgeslagen in stats.txt" << endl;
-    output.close();
+   outputSimulatieData(P1WinUitslagen,P2WinUitslagen,GelijkspelUitslagen,maxZetten);
 } // simuleerZetten
 
 // Functie om de mens een zet te laten doen.
