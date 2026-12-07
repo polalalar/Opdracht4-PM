@@ -158,7 +158,7 @@ void printNummer(int nummer, ofstream &output) {
     output.put('0' + (nummer%10));
 } // printNummer
 
-void simuleerSpellen (gobord &Gobord, bool speler1AanHetSpelen) {
+void simuleerSpellen (gobord &Gobord, bool startSpeler) {
     int maxZetten = Gobord.hoogte*Gobord.breedte;
     cout << "Hoeveel spellen wilt u simuleren? (Max: 100000)" << endl << "> ";
     int spellen = readNummer(100000);
@@ -172,6 +172,7 @@ void simuleerSpellen (gobord &Gobord, bool speler1AanHetSpelen) {
         GelijkspelUitslagen[i] = 0;
     } // for
     for (int i = 0; i < spellen; i++) {
+        bool speler1AanHetSpelen = startSpeler;
         int startAantalZetten = Gobord.gespeeldeZetten;
         srand(i);
         int uitslag = isSpelAfgelopen(Gobord, speler1AanHetSpelen);
