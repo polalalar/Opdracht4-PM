@@ -226,7 +226,7 @@ void gobord::zetDoelOpEenRij(int doel) {
 int gobord::loopDirectie(vakje* startVakje, int directie) {
     int lengte = 0;
     vakje* hulp = startVakje->buren[directie];
-    while (hulp != nullptr && hulp->kleur == selecteerKleur()) {
+    while (hulp != nullptr && hulp->kleur == startVakje->kleur) {
         lengte++;
         hulp = hulp->buren[directie];
     } // while
