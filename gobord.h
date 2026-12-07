@@ -6,7 +6,7 @@ class vakje {
         char kleur;       //     7 0 1
         vakje* buren[8];  //     6   2
         vakje ( );        //     5 4 3
-};//bordvakje
+}; // vakje
 
 class gobord {
     private:
@@ -70,4 +70,4 @@ class gobord {
 
         // De stapel van zetten
         stapel Stapel;
-};//gobord
+}; //gobord
