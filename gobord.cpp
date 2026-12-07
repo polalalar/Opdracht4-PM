@@ -145,6 +145,7 @@ void gobord::print ( ) {
         huidigeRij = huidigeRij->buren[4];
         index++;
     } // while
+    // cout << vervolgSpellen() << " mogelijke vervolg spellen" << endl;
 } //gobord::print
 
 // Print een rij van het bord.
@@ -231,19 +232,23 @@ int gobord::loopDirectie(vakje* startVakje, int directie, char kleur) {
     return lengte;
 } // gobord::loopDirectie
 
-bool gobord::maaktZetXOpEenRij(vakje* startVakje) {
-    // TODO check of the bord vol zit / er geen nieuwe ruimte is voor meer vakjes
-    // Checkt eerst of het laatste vakje een x op een rij vormt
+bool gobord::speldoelBereikt(int x, int y) {
+    vakje* startVakje = krijgVakje(x, y);
+    if (startVakje == nullptr) { // check of het vakje bestaat
+        return false;
+    } // if
+    // Check of het vakje een rij compleet maakt in een van de 4 richtingen
     for (int i = 0; i < 4; i++) {
-        // Propeert boven (0) en beneden (4) en verschuift dan door zodat het links boven en rechts onder vergelijkt.
-        // + 1 omdat je startVakje ook voor 1 mee telt.
-        int lengte = loopDirectie(startVakje,0 + i,startVakje->kleur) + loopDirectie(startVakje,4 + i,startVakje->kleur) + 1;
+        // Check voor iedere richting ook het tegenovergestelde 
+        // + 1 voor gegeven vakje
+        int lengte = loopDirectie(startVakje,0 + i,startVakje->kleur) 
+        + loopDirectie(startVakje,4 + i,startVakje->kleur) + 1;
         if (lengte >= doelOpEenRij) {
             return true;
         } // if
-    }
+    } // for
     return false;
-} // gobord::maaktZetXOpEenRij
+} // gobord::speldoelBereikt
 
 void gobord::neemZetTerug () {
     zet* ptr = Stapel.krijgBovensteZet();
@@ -255,3 +260,39 @@ void gobord::neemZetTerug () {
     Stapel.haalBovensteWeg();
     gespeeldeZetten--;
 } // gobord::neemZetTerug
+
+bool gobord::isKlaar () {
+    zet* ptr = Stapel.krijgBovensteZet();
+    if (ptr == nullptr) {
+        return false;
+    } // if
+    return (isBordVol() || speldoelBereikt(ptr->x, ptr->y));
+} // gobord::isKlaar
+
+bool gobord::isBordVol () {
+    return (gespeeldeZetten >= breedte * hoogte);
+} // gobord::isBordVol
+
+int gobord::vervolgSpellen() {
+    int vervolgspellen = 0;
+    if (isKlaar()) {
+        return 1;
+    } // if
+    for (int h = 0; h < hoogte; h++) {
+        for (int b = 0; b < breedte; b++) {
+            if (!isBezet(h, b)) {
+                char kleur = '.';
+                if (gespeeldeZetten % 2 == 0) {
+                    kleur = speler1Kleur;
+                } // if
+                else {
+                    kleur = speler2Kleur;
+                } // else
+                speelZet(h, b, kleur);
+                vervolgspellen += vervolgSpellen();
+                neemZetTerug();
+            } // if
+        } // for
+    } // for
+    return vervolgspellen;
+} // gobord::vervolgSpellen

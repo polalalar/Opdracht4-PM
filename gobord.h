@@ -28,8 +28,10 @@ class gobord {
         void print ();
         bool isBezet (int hoogte, int breedte);
         void zetDoelOpEenRij (int doel);
-        bool maaktZetXOpEenRij (vakje* laatsteVakje);
+        bool speldoelBereikt (int x, int y);
         bool isBordVol ();
+        bool isKlaar ();
+        int vervolgSpellen ();
         int loopDirectie (vakje* startVakje, int directie, char kleur);
         void neemZetTerug ();
 

@@ -87,14 +87,6 @@ char getMenuChoice() {
 } // getMenuChoice
 
 void initialiseerSpel (gobord &Gobord) {
-    bool init_snel = true;
-    if (init_snel) {
-        Gobord.maakGobord(5,5);
-        Gobord.zetDoelOpEenRij(5);
-        Gobord.speler1 = 'm';
-        Gobord.speler2 = 'c';
-        return;
-    }
     // Grootte bord
     cout << "Hoe hoog is het bord?" << endl << ">";
     int nieuweHoogte = readNummer();
@@ -142,9 +134,7 @@ int isSpelAfgelopen (gobord &Gobord,bool speler1AanHetSpelen) {
     if (ptr == nullptr) {
         return 0;
     } // if
-    // krijgt het laatst gespeelde vakje
-    vakje* vakje = Gobord.krijgVakje(ptr->x, ptr->y);
-    if (Gobord.maaktZetXOpEenRij(vakje)) {
+    if (Gobord.speldoelBereikt(ptr->x, ptr->y)) {
         // als dit waar is heeft speler 2 gewonnen want die heeft de laatste zet gedaan.
         if (speler1AanHetSpelen) {
             return 2;
@@ -171,6 +161,7 @@ void simuleerSpellen (gobord &Gobord, bool speler1AanHetSpelen) {
     int maxZetten = Gobord.hoogte*Gobord.breedte;
     cout << "Hoeveel spellen wilt u simuleren? (Max: 100000)" << endl << "> ";
     int spellen = readNummer(100000);
+    cout << "Simulatie van " << spellen << " spellen gestart..." << endl;
     int P1WinUitslagen[maxZetten];
     int P2WinUitslagen[maxZetten];
     int GelijkspelUitslagen[maxZetten];
@@ -226,6 +217,7 @@ void simuleerSpellen (gobord &Gobord, bool speler1AanHetSpelen) {
         output.put('\n');
     } // for
 
+    cout << "Simulatie voltooid, resultaten opgeslagen in stats.txt" << endl;
     output.close();
 } // simuleerZetten
 
@@ -233,7 +225,7 @@ void simuleerSpellen (gobord &Gobord, bool speler1AanHetSpelen) {
 // Return is voor de stop functie
 bool VraagMensMenu (gobord &Gobord, char speelKleur, bool speler1AanHetSpelen) {
     cout << "-------------------< Menu >-------------------" << endl;
-    cout << "[Z]et, [S]top, [T]erug, S[i]muleer" << endl;
+    cout << "[Z]et, [T]erug, S[i]muleer, [V]ervolgspellen, [S]top" << endl;
     char choice = getMenuChoice();
     switch (choice) {
     case 'z':
@@ -250,6 +242,10 @@ bool VraagMensMenu (gobord &Gobord, char speelKleur, bool speler1AanHetSpelen) {
     case 'i':
         simuleerSpellen(Gobord, speler1AanHetSpelen);
         return VraagMensMenu(Gobord, speelKleur, speler1AanHetSpelen);
+    case 'v':
+        cout << "Mogelijke vervolg spellen: " << Gobord.vervolgSpellen() << endl;
+        return VraagMensMenu(Gobord, speelKleur, speler1AanHetSpelen);
+
     default:
         cout << "Ongeldige keuze: " << choice << endl;
     } // switch
