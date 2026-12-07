@@ -12,7 +12,7 @@
 #include "gobord.h"
 using namespace std;
 
-// Print an info block with information about the program and the authors
+// Print een infoblokje met informatie van de mensen die het programma gemaakt hebben.
 void infoblokje() {
     cout << "-----------------------------------------------------------"
         << endl
@@ -33,7 +33,7 @@ void infoblokje() {
         << endl
         << "-----------------------------------------------------------"
         << endl
-        << "lorem ipsum dolor sit amet, consectetur adipiscing elit"
+        << "BESCHRIJVING" //TODO
         << endl << endl << endl;
 } // infoblock
 
@@ -236,7 +236,7 @@ void simuleerSpellen (gobord &Gobord, bool startSpeler) {
 } // simuleerZetten
 
 // Functie om de mens een zet te laten doen.
-// Return is voor de stop functie
+// Return is voor de stop functie.
 bool VraagMensMenu (gobord &Gobord, char speelKleur, bool speler1AanHetSpelen) {
     long long vervolgspellen = 0;
     cout << "-------------------< Menu >-------------------" << endl;
@@ -272,9 +272,11 @@ bool VraagMensMenu (gobord &Gobord, char speelKleur, bool speler1AanHetSpelen) {
     return false;
 } // VraagMensMenu
 
+// Functie die de gameloop doet en checkt of het spel klaar is.
+// Zorgt er ook voor dat de gebruiker zetten kunnen doen.
 void gameLoop (gobord &Gobord) {
-    bool stop = false; // flag om het programma te stoppen
-    char choice; // input voor menukeuze
+    bool stop = false; // Flag om het programma te stoppen.
+    char choice; // Input voor menukeuze.
     bool speler1AanHetSpelen = true;
     while (true) {
         Gobord.print( );
@@ -282,6 +284,7 @@ void gameLoop (gobord &Gobord) {
             cout << "HET SPEL IS AFGELOPEN" << endl;
             break;
         } // if
+        // If statements zodat als de gebruiker een mens is ze zelf de input kunnen doen.
         if (speler1AanHetSpelen) {
             if (Gobord.speler1 == 'm') {
                 stop = VraagMensMenu(Gobord, Gobord.speler1Kleur, speler1AanHetSpelen);
@@ -299,20 +302,21 @@ void gameLoop (gobord &Gobord) {
             } // else
         } // else
         
-        if (stop) { // gebruiker wil stoppen
+        if (stop) { // Gebruiker wil stoppen.
             cout << "Weet je zeker dat je wilt stoppen? (J/N)" << endl;
             choice = getMenuChoice();
             if (choice == 'j') {
-                return; // stop de game loop
+                return; // Stop de game loop.
             } // if
             else {
-                stop = false; // reset de stop flag
+                stop = false; // Reset de stop flag.
             } // else
         } // if
         speler1AanHetSpelen = !speler1AanHetSpelen;
     } // while
-}
+} // gameLoop
 
+// Functie die alles aanroept en start.
 int main ( ) {
     gobord Gobord;
     infoblokje();
@@ -323,4 +327,4 @@ int main ( ) {
     cout << "Spel afgelopen." << endl;
     Gobord.verwijderGobord();
     return 0;
-}//main
+} // main
