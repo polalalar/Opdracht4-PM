@@ -50,5 +50,4 @@ zet* stapel::krijgBovensteZet () {
     } // if
     zet* ptr = bovenste->info;
     return ptr;
-
 } // stapel::krijgBovensteZet
