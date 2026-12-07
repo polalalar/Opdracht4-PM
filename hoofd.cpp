@@ -259,7 +259,8 @@ bool VraagMensMenu (gobord &Gobord) {
     case 'v':
         vervolgspellen = Gobord.vervolgSpellen();
         if (vervolgspellen == LLONG_MAX) {
-            cout << "Aantal mogelijke vervolg spellen is te groot om te berekenen." << endl;
+            cout << "Aantal mogelijke vervolg spellen"
+            << "is te groot om te berekenen." << endl;
         } // if
         else {
             cout << "Aantal mogelijke vervolg spellen: " << vervolgspellen << endl;
